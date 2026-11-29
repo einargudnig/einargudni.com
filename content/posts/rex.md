@@ -1,7 +1,7 @@
 ---
 title: Rex
 slug: rex
-date: 2026-11-28
+date: 2026-11-13
 description: A terminal multiplexer my agents can drive, a Mac Mini that never sleeps, and a dev server that opens in its own pane.
 draft: false
 ---

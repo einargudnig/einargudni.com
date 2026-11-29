@@ -1,7 +1,7 @@
 ---
 title: "personal software in the agent era 3/x: ró"
 slug: personal-software-ro
-date: "2026-11-28"
+date: "2026-11-06"
 draft: false
 ---
 

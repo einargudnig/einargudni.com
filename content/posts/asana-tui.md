@@ -1,7 +1,7 @@
 ---
 title: An Asana TUI that starts the agent for you
 slug: asana-tui
-date: 2026-11-28
+date: 2026-11-21
 description: My tasks live in Asana and my work happens in a terminal. One keypress now gets a task from one to the other.
 draft: false
 ---

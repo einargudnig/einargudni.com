@@ -1,7 +1,7 @@
 ---
 title: "personal software in the agent era 2/x: life-os and Lumen"
 slug: personal-software-lumen
-date: "2026-11-28"
+date: "2026-10-23"
 draft: false
 ---
 
