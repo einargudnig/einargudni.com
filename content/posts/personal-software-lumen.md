@@ -65,15 +65,69 @@ Lumen came a day later. It's a Tauri app: a small Rust shell around a React UI,
 with the Bun server compiled into a single binary that Tauri starts and keeps
 alive.
 
-It has views for Today, Body, Screen & Work, Tasks and Logs. It lives in the
-menu bar, and the menu bar shows today's recovery score, which is the one number
-I want without opening anything. The sidebar uses the native macOS frosted
-glass, the colours are [Flexoki](https://stephango.com/flexoki), and everything
-moves with Vim keys.
+It has views for Today, Body, Screen & Work, Tasks, Code Factory, Ask, Logs
+and Sources. It lives in the menu bar, and the menu bar shows today's recovery
+score, which is the one number I want without opening anything. The sidebar
+uses the native macOS frosted glass, the colours are
+[Flexoki](https://stephango.com/flexoki), and everything moves with Vim keys:
+`j` and `k` scroll, `gg` goes to the top, and the number keys switch views.
+
+::CaptionedImage{src="/images/blog/lumen/today.webp" alt="Lumen's Today view: a recovery ring at 55, last sleep, screen time, last workout and 30-day average recovery" width="1060" height="450" caption="Today. One sentence about the morning, then the numbers behind it."}
+
+Today opens with a sentence, not a chart: "Middling recovery with a clear day,
+steady, useful work and a moderate session." It reads recovery and the
+calendar together, because the same score means something different on a day
+full of meetings.
+
+Body is where the questions get answered. It doesn't just plot sleep and
+recovery, it weighs them against each other: over the last 30 days, nights
+with seven hours or more were followed by recovery four points higher. That
+number is more useful to me than any of the charts that produced it.
+
+::CaptionedImage{src="/images/blog/lumen/body.webp" alt="Lumen's Body view: 30 days of recovery bars with a sleep line, and cards comparing recovery after long and short sleep" width="1060" height="870" caption="Body. Seven hours of sleep is worth four points of recovery, for me."}
+
+Screen & Work puts Screen Time next to the hours I logged in Toggl, "logged
+against lived", as the view calls it. It's also an honest record of this
+series: Rex is the top app by a distance, and ró is already on the list.
+
+::CaptionedImage{src="/images/blog/lumen/screen.webp" alt="Lumen's Screen & Work view: top apps led by Rex, screen time by hour and weekday, and logged work by project" width="1060" height="870" caption="Screen & Work. Rex first, then the browser."}
 
 There's also an **Ask** view that turns a question into SQL with a local model
 (`qwen2.5-coder:7b` through Ollama), so the obvious questions don't need a round
 trip to anyone's cloud.
+
+### _everything else reports here too_
+
+Once there was one place I looked every morning, other projects started
+reporting to it.
+
+**Logs.** My projects log with evlog, and life-os has an endpoint that takes
+their events. The client is one file, `evlog-http.ts`, that I copy into any
+project. It batches events and ships them every few seconds. If the hub is
+down it keeps a bounded buffer and drops the oldest, because a log call must
+never throw and never block the thing it's logging. The Logs view is one table
+across every project, filterable by level and project. Most of it is life-os
+talking to itself, every sync and every replication tick, which turns out to
+be the fastest way to see why a number looks wrong.
+
+::CaptionedImage{src="/images/blog/lumen/logs.webp" alt="Lumen's Logs view: a table of events with time, project, level, event name and fields" width="1060" height="870" caption="Logs. Every project, one table."}
+
+**Code Factory.** I have a small software factory running as Claude cloud
+routines. Every night a triage loop scans my repos and files issues for what it
+finds: failing typechecks, lint, flaky tests. An hourly loop picks up the
+issues I've approved and opens a pull request for each one.
+
+The gate between the two is a label. Triage is never allowed to add `auto`; only
+I am. The board in Lumen is where I do that. Dragging a card from Awaiting
+Review to Queued adds the label, and the PR column has a merge button. It reads
+GitHub live instead of going through the sync engine, because a control
+surface that's an hour stale is worse than none.
+
+::CaptionedImage{src="/images/blog/lumen/factory.webp" alt="Lumen's Code Factory board: counts for awaiting review, queued, building, in review, blocked and shipped, with issue cards below" width="1060" height="740" caption="Code Factory. Eight issues waiting on me, one being built."}
+
+The two loops run on different clocks on purpose. Triage runs once a day, so
+I review a night's findings in one sitting. Dispatch runs every hour, so
+approved work doesn't wait. The label is the clutch between them.
 
 ### _then it moved to the edge_
 
