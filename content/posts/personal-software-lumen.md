@@ -42,7 +42,8 @@ Everything else fits in three generic tables:
   temperature.
 - **intervals**: something with a start and an end. A sleep, a run, forty
   minutes in Slack.
-- **entities**: things that exist. A task, a calendar event, a pull request. :::
+- **entities**: things that exist. A task, a calendar event, a pull request.
+:::
 
 Adding a source means mapping it onto those three, not designing a new table.
 That's how eight connectors could land on the first day.
@@ -171,7 +172,8 @@ run and how a laptop actually lives.
   a five-week-old score that looked completely normal. The fix moved the
   calculation into one shared module with a comment listing exactly what may be
   public, and made the endpoint fail loudly instead of serving something stale.
-  This site now prints "N days old" when the snapshot lags. :::
+  This site now prints "N days old" when the snapshot lags.
+:::
 
 None of these are bugs you design your way out of. You find them by living with
 the thing.
