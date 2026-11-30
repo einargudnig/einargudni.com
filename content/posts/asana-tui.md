@@ -28,6 +28,8 @@ It's a Rust app built on [ratatui](https://ratatui.rs). It reads tasks through
 the macOS Keychain, so it starts fine from a key binding in a shell that never
 sourced my exports.
 
+::CaptionedImage{src="/images/blog/asana-tui/today.webp" alt="asana-tui's Today tab: tasks in progress, up next and done, with a session dot on the selected task" width="769" height="548" caption="The Today tab, with example tasks standing in for my real ones. The dot means a session is already open."}
+
 The tabs are numbered, so switching is one key:
 
 :::StylishList

@@ -38,6 +38,8 @@ shows a live count. Click it and you get a list split into **Dev Servers** and
 **Background**, each with its framework, uptime and port badges. Click a port
 to open `localhost` in the browser, click the X to send a SIGTERM.
 
+::CaptionedImage{src="/images/blog/jstop/menu.webp" alt="jstop's menu: three dev servers with their ports, PIDs, paths and uptimes, and a collapsed Background section" width="386" height="386" caption="Right now. Two Playwright servers and a bun server, up for two days."}
+
 ### _built in swift, by someone who writes typescript_
 
 The interesting thing about jstop isn't the feature list. It's that it's a
