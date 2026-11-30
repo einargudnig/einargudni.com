@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-11-30",
   "system": {
     "sources": 13,
-    "daysCovered": 250,
-    "dataPoints": 113581
+    "daysCovered": 252,
+    "dataPoints": 115368
   },
   "sources": [
     "asana",
@@ -22,7 +22,7 @@
   ],
   "activity": {
     "workouts": 125,
-    "githubPushes": 1933,
-    "tracksPlayed": 2249
+    "githubPushes": 1960,
+    "tracksPlayed": 2257
   }
 }
