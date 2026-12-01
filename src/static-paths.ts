@@ -2,7 +2,7 @@
 // them; the sitemap lists all but /baby, a family page it declines to
 // advertise (robots.txt still allows it). No imports, so vite.config.ts can
 // read it before the app's aliases exist.
-export const UNLISTED_PATHS = ["/baby", "/chroncal/privacy", "/chroncal/terms"];
+export const UNLISTED_PATHS = ["/baby", "/chroncal/privacy", "/chroncal/terms", "/fam/privacy"];
 
 export const LISTED_PATHS = [
   "/",
