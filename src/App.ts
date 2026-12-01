@@ -11,6 +11,7 @@ import { PostPage } from "./pages/blog/PostPage.ts";
 import { ChroncalPrivacyPage } from "./pages/chroncal/privacy/ChroncalPrivacyPage.ts";
 import { ChroncalTermsPage } from "./pages/chroncal/terms/ChroncalTermsPage.ts";
 import { DeepDivePage } from "./pages/deep-dive/DeepDivePage.ts";
+import { FamPrivacyPage } from "./pages/fam/privacy/FamPrivacyPage.ts";
 import { HomePage } from "./pages/HomePage.ts";
 import { LearningsPage } from "./pages/learnings/LearningsPage.ts";
 import { NotesPage } from "./pages/notes/NotesPage.ts";
@@ -160,6 +161,7 @@ const page = <M>(h: Html.H<M>, route: AppRoute) => {
     TsMini: () => TsMiniPage(h, { key, fallback: pageFallback(h) }),
     ChroncalPrivacy: () => ChroncalPrivacyPage(h, { key }),
     ChroncalTerms: () => ChroncalTermsPage(h, { key }),
+    FamPrivacy: () => FamPrivacyPage(h, { key }),
     UseCases: () => UseCasesPage(h, { key }),
     UseCase: ({ params }) => UseCasePage(h, { key, props: { slug: params.slug } }),
     Uses: () => UsesPage(h, { key, props: { folder: null } }),

@@ -42,6 +42,7 @@ export const AppRoute = Route.union({
   TsMini: Route.make("/ts-mini"),
   ChroncalPrivacy: Route.make("/chroncal/privacy"),
   ChroncalTerms: Route.make("/chroncal/terms"),
+  FamPrivacy: Route.make("/fam/privacy"),
   UseCases: Route.make("/use-cases"),
   UseCase: Route.make("/use-cases/:slug", slugOf(publishedWork)),
   Uses: Route.make("/uses"),
