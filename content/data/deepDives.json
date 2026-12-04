@@ -1,0 +1,59 @@
+[
+  {
+    "title": "CSS Variables In-Depth",
+    "date": "2025-09-25T00:00:00.000Z",
+    "topic": "CSS",
+    "tags": [
+      "css",
+      "theming"
+    ],
+    "slug": "css-variables-in-depth",
+    "draft": true,
+    "path": "deep-dives/css-variables-in-depth",
+    "body": "Covers scoping, fallbacks, cascading behavior, performance, and dynamic themes.\n\n## Cascading and Fallbacks\n\n`var(--token, fallback)` allows safe usage across themes and component scopes.\n\n```css\n:root { --brand: oklch(70% 0.2 260) }\n.card { background: var(--brand, rebeccapurple) }\n```",
+    "excerpt": "Covers scoping, fallbacks, cascading behavior, performance, and dynamic themes. var(--token, fallback) allows safe usage across themes and component scopes.",
+    "permalink": "/deep-dive/css-variables-in-depth",
+    "metadata": {
+      "readingTime": 1
+    }
+  },
+  {
+    "title": "Middleware - React router",
+    "date": "2025-12-20T00:00:00.000Z",
+    "topic": "React",
+    "tags": [
+      "react",
+      "react-router",
+      "middleware"
+    ],
+    "slug": "middleware-rr7",
+    "draft": false,
+    "path": "deep-dives/middleware-rr7",
+    "body": "## Middleware in general\n\nMiddleware is a pattern that acts a layer between different parts of an\napplication, processing requests and responses as they flow through the system.\n\nMiddleware typically has access to the **request**\nand **response** objects as long as the **next** function.\n\nEach middleware can execute code, modify request/response objects, end the\nrequest-response cycle or call the next middleware.\n\nCommon use cases for middleware: Authentication, logging, error handling,\nCORS, validation and more.\n\n**Key advantage is you can use middleware, remove, or reorder them without\nmodifying the core logic.**\n\n## React router middleware\n\nMiddleware runs in a nested chain, executing from parent to child routes on the\nway \"down\" to your route handlers, then from your child routes back to parent\nroutes on the way \"up\" after a response is generated.\n\n```\n- Root middleware start\n  - Parent middleware start\n    - Child middleware start\n      - Run loaders, generate HTML Response\n    - Child middleware end\n  - Parent middleware end\n- Root middleware end\n```\n\nIt's very important to understand when your middleware will run to make sure\nyour application is behaving as you intended.\n\nThe steps needed to create a middleware in Framework mode:\n\n**1. Create a Context**\n\nMiddleware uses a `context` provider instance to provide data down the middleware\nchain. You can create type-safe context objects using `createContext`\n\n```tsx\nimport { createContext } from \"react-router\";\nimport type { User } from \"~/types\";\n\nexport const userContext = createContext<User | null>(null);\n```\n\n**2. Export middleware from your routes**\n\n```tsx\nimport { redirect } from \"react-router\";\nimport { userContext } from \"~/context\";\n\n// Server-side Authentication Middleware\nasync function authMiddleware({ request, context }) {\n  const user = await getUserFromSession(request);\n  if (!user) {\n    throw redirect(\"/login\");\n  }\n  context.set(userContext, user);\n}\n```\n\n**3. Update `getLoadContext` function&#x20;**\n\nIf you're using a custom server and a `getLoadContext` function, you will need\nto update your implementation to return an instance of `RouterContextProvider`,\ninstead of a JavaScript object.\n\n## Server side middleware\n\nServer middleware runs in the server in framework mode for HTML Document requests\nand `.data` requests for subsequent navigations and fetcher calls.\n\n```tsx\nasync function serverMiddleware({ request }, next) {\n  console.log(request.method, request.url);\n  let response = await next();\n  console.log(response.status, request.method, request.url);\n  return response;\n}\n\n// Framework mode only\nexport const middleware: Route.MiddlewareFunction[] = [serverMiddleware];\n```\n\nIn a hydrated Framework Mode app, server middleware is designed in such that it\nprioritizes SPA behaviour and does not create a new network activity by default.\n\n## Client side middleware\n\nClient middleware runs in the browser in framework mode and data mode for\nclient-side navigations and fetcher calls. Client middleware differs from server\nmiddleware because there's no HTTP requests,\nso it doesn't have a response bubbling up.\n\n```tsx\nasync function clientMiddleware({ request }, next) {\n  console.log(request.method, request.url);\n  await next();\n  console.log(\"Navigation completed\", request.method, request.url);\n}\n\n// Framework mode\nexport const clientMiddleware: Route.ClientMiddlewareFunction[] = [\n  clientMiddleware,\n];\n\n// Or, Data mode\nconst route = {\n  path: \"/\",\n  middleware: [clientMiddleware],\n  loader: rootLoader,\n  Component: Root,\n};\n```\n\nClient middleware is simpler because since we are already on the client and are\nalways making a \"request\" to the router when navigating. Client middleware will\nrun on every client navigation, regardless of whether there are `loader`s to run.\n\n## Error handling in middleware\n\nMiddleware error handling follows the same principles as regular route\nloaders and actions. When an error occurs in middleware, it bubbles\nup the chain and can be caught by error boundaries.\n\n```tsx\nasync function errorHandlingMiddleware({ request }, next) {\n  try {\n    return await next();\n  } catch (error) {\n    console.error(\"Middleware error:\", error);\n    // You can throw a new error or re-throw the original\n    throw new Response(\"Authentication failed\", { status: 401 });\n  }\n}\n```\n\nErrors in middleware follow the normal React Router error flow\nthey'll be caught by the nearest ErrorBoundary component,\nallowing you to display user-friendly error messages.\n\n## Middleware ordering and dependencies\n\nThe order of middleware in your export array matters because they execute\nsequentially. First middleware runs first, and each can modify the context or\nrequest before the next one.\n\n```tsx\nexport const middleware = [\n  loggingMiddleware, // Runs first, logs all requests\n  authMiddleware, // Runs second, checks authentication\n  localeMiddleware, // Runs third, sets up localization\n];\n```\n\nDependencies between middleware should be handled carefully.\nIf one middleware depends on context set by another, ensure they're\nordered correctly and handle missing context gracefully.\n\n## Performance considerations\n\nMiddleware adds execution overhead to every request, so keep it lightweight.\nAvoid expensive operations like heavy database queries\nor complex computations in middleware.\n\nGood practices for performance:\n\nUse caching for repeated operations, minimize I/O operations in middleware chains.\nConsider conditional middleware execution based on routes, profile middleware performance in production\n\n```tsx\n// Bad - expensive operation in middleware\nasync function heavyMiddleware({ request }, next) {\n  const expensiveData = await heavyComputation();\n  return await next();\n}\n\n// Good - cached or conditional operation\nasync function optimizedMiddleware({ request }, next) {\n  if (!request.url.includes(\"/admin\")) {\n    return await next();\n  }\n  // Only run for admin routes\n  return await next();\n}\n```\n\n## Testing middleware\n\nMiddleware functions can be unit tested like any other async function.\nMock the request, context, and next function to verify behavior.\n\n```tsx\nimport { describe, it, expect, vi } from \"vitest\";\n\ndescribe(\"authMiddleware\", () => {\n  it(\"should redirect unauthenticated users\", async () => {\n    const mockContext = { set: vi.fn() };\n    const mockNext = vi.fn();\n    const mockRequest = new Request(\"http://localhost/test\");\n\n    // Mock getUserFromSession to return null\n    vi.mock(\"~/session\", () => ({\n      getUserFromSession: vi.fn().mockResolvedValue(null),\n    }));\n\n    await expect(\n      authMiddleware({ request: mockRequest, context: mockContext }, mockNext),\n    ).rejects.toThrow();\n\n    expect(mockNext).not.toHaveBeenCalled();\n  });\n});\n```\n\nIntegration testing can verify the entire middleware chain works together\nwith actual route loaders and components.\n\n## Conclusion\n\nReact Router middleware provides a powerful, composable way to handle cross-cutting\nconcerns in your applications. By understanding the execution model,\nproper error handling, and performance implications, you can build robust middleware\nchains that enhance your application without compromising maintainability.",
+    "excerpt": "Middleware is a pattern that acts a layer between different parts of an application, processing requests and responses as they flow through the system. Middleware typically has access to the request and response objects as long as the next function. Each…",
+    "permalink": "/deep-dive/middleware-rr7",
+    "metadata": {
+      "readingTime": 3
+    }
+  },
+  {
+    "title": "React Server Components: A Deep Dive",
+    "date": "2025-10-02T00:00:00.000Z",
+    "topic": "React",
+    "tags": [
+      "react",
+      "nextjs",
+      "rsc",
+      "streaming"
+    ],
+    "slug": "react-server-components-deep-dive",
+    "draft": true,
+    "path": "deep-dives/react-server-components-deep-dive",
+    "body": "This explainer covers server and client boundaries, flight protocol basics, and streaming.\n\n## Server/Client Boundaries\n\n- Server Components render on the server and can fetch data directly\n- Client Components run in the browser; use `\"use client\"` and can have state/effects\n\n```tsx\n// app/page.tsx (Server Component)\nimport ClientThing from \"./client-thing\";\n\nexport default async function Page() {\n  const data = await getData();\n  return <ClientThing data={data} />;\n}\n```\n\n## Streaming\n\nRSC enables incremental delivery of UI which reduces TTFB for data-heavy pages.",
+    "excerpt": "This explainer covers server and client boundaries, flight protocol basics, and streaming. - Server Components render on the server and can fetch data directly - Client Components run in the browser; use \"use client\" and can have state/effects RSC enables…",
+    "permalink": "/deep-dive/react-server-components-deep-dive",
+    "metadata": {
+      "readingTime": 1
+    }
+  }
+]

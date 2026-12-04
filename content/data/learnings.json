@@ -1,0 +1,53 @@
+[
+  {
+    "title": "in JavaScript operator",
+    "date": "2025-10-26T00:00:00.000Z",
+    "topic": "JavaScript",
+    "tags": [
+      "javascript"
+    ],
+    "path": "learnings/in-javascript-operator",
+    "metadata": {
+      "readingTime": 1
+    }
+  },
+  {
+    "title": "tsconfig extra strictness",
+    "date": "2025-10-11T00:00:00.000Z",
+    "topic": "TypeScript",
+    "tags": [
+      "typescript"
+    ],
+    "path": "learnings/learning-ts-config",
+    "metadata": {
+      "readingTime": 1
+    }
+  },
+  {
+    "title": "react-router middleware",
+    "date": "2025-10-22T00:00:00.000Z",
+    "topic": "react-router",
+    "tags": [
+      "react-router",
+      "middleware"
+    ],
+    "deepDiveSlug": "middleware-rr7",
+    "path": "learnings/react-router-middleware",
+    "metadata": {
+      "readingTime": 1
+    }
+  },
+  {
+    "title": "Union destructuring",
+    "date": "2025-11-04T00:00:00.000Z",
+    "topic": "typescript",
+    "tags": [
+      "typescript",
+      "union"
+    ],
+    "path": "learnings/typescript-union-destructuring",
+    "metadata": {
+      "readingTime": 1
+    }
+  }
+]

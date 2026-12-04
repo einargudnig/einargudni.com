@@ -1,9 +1,3 @@
----
-title: Gigover landing page
-slug: gigover
-date: 2024-06-28
----
-
 Last month I finished rebuilding the [Gigover](https://gigover.com/) landing page.
 
 Like with most projects there comes a time when it needs to be updated.

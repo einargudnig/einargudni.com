@@ -1,12 +1,3 @@
----
-title: "CSS Variables In-Depth"
-slug: css-variables-in-depth
-date: 2025-09-25
-topic: CSS
-tags: [css, theming]
-draft: true
----
-
 Covers scoping, fallbacks, cascading behavior, performance, and dynamic themes.
 
 ## Cascading and Fallbacks

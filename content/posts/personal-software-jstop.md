@@ -1,10 +1,3 @@
----
-title: "personal software in the agent era 1/x: jstop"
-slug: personal-software-jstop
-date: "2026-10-15"
-draft: false
----
-
 Robin Sloan once wrote that
 [an app can be a home-cooked meal](https://www.robinsloan.com/notes/home-cooked-app/):
 something you make for the people you love, not for a market. For a long time
@@ -20,7 +13,7 @@ what was still left for me to do.
 
 First up: [jstop](https://jstop.einargudni.com).
 
-::VideoEmbed{src="/images/blog/jstop/jstop-showcase.mp4" title="jstop showcase" caption="jstop, like top but for JS runtimes." aspectRatio="16:9"}
+::VideoEmbed{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96srwb02fa317a0b/jstop-showcase.mp4" title="jstop showcase" caption="jstop, like top but for JS runtimes." aspectRatio="16:9"}
 
 ### _the problem_
 
@@ -38,7 +31,7 @@ shows a live count. Click it and you get a list split into **Dev Servers** and
 **Background**, each with its framework, uptime and port badges. Click a port
 to open `localhost` in the browser, click the X to send a SIGTERM.
 
-::CaptionedImage{src="/images/blog/jstop/menu.webp" alt="jstop's menu: three dev servers with their ports, PIDs, paths and uptimes, and a collapsed Background section" width="386" height="386" caption="Right now. Two Playwright servers and a bun server, up for two days."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96ssftdbf93fe41a/menu.webp" alt="jstop's menu: three dev servers with their ports, PIDs, paths and uptimes, and a collapsed Background section" width="386" height="386" caption="Right now. Two Playwright servers and a bun server, up for two days."}
 
 ### _built in swift, by someone who writes typescript_
 

@@ -1,12 +1,3 @@
----
-title: "Middleware - React router"
-slug: middleware-rr7
-date: 2025-12-20
-topic: React
-tags: [react, react-router, middleware]
-draft: false
----
-
 ## Middleware in general
 
 Middleware is a pattern that acts a layer between different parts of an

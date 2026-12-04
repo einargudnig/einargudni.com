@@ -1,10 +1,3 @@
----
-title: "personal software in the agent era 3/x: ró"
-slug: personal-software-ro
-date: "2026-11-06"
-draft: false
----
-
 Every email client I've used wanted to be my archive. Fifteen years of mail,
 synced, indexed, a progress bar on first launch, and a search box that finds
 everything except the thing I'm looking for.

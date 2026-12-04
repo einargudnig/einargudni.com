@@ -1,9 +1,3 @@
----
-title: karabiner
-slug: karabiner
-date: 2026-02-10
----
-
 ## Move at the speed of thought
 
 It all started when I saw this video with Max Stoiber.

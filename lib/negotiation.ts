@@ -1,5 +1,5 @@
 import { Context, Data, Effect } from "effect";
-import { deepDives, posts, work } from "@/.velite";
+import { deepDives, posts, work } from "@/src/content/data";
 import { CACHE_HEADERS, SITE_URL, llmsBody } from "@/lib/discovery";
 
 // Markdown content negotiation for `src/worker.ts`. Replaces the Next

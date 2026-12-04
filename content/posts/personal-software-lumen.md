@@ -1,10 +1,3 @@
----
-title: "personal software in the agent era 2/x: life-os and Lumen"
-slug: personal-software-lumen
-date: "2026-10-23"
-draft: false
----
-
 The [first post in this series](/blog/personal-software-jstop) was about jstop,
 a menu bar app that does one small thing. This one is the opposite: the biggest
 piece of personal software I have, and the one I'd miss most if it disappeared.
@@ -73,7 +66,7 @@ uses the native macOS frosted glass, the colours are
 [Flexoki](https://stephango.com/flexoki), and everything moves with Vim keys:
 `j` and `k` scroll, `gg` goes to the top, and the number keys switch views.
 
-::CaptionedImage{src="/images/blog/lumen/today.webp" alt="Lumen's Today view: a recovery ring at 55, last sleep, screen time, last workout and 30-day average recovery" width="1060" height="450" caption="Today. One sentence about the morning, then the numbers behind it."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96stgy7e6d549076/today.webp" alt="Lumen's Today view: a recovery ring at 55, last sleep, screen time, last workout and 30-day average recovery" width="1060" height="450" caption="Today. One sentence about the morning, then the numbers behind it."}
 
 Today opens with a sentence, not a chart: "Middling recovery with a clear day,
 steady, useful work and a moderate session." It reads recovery and the
@@ -85,13 +78,13 @@ recovery, it weighs them against each other: over the last 30 days, nights
 with seven hours or more were followed by recovery four points higher. That
 number is more useful to me than any of the charts that produced it.
 
-::CaptionedImage{src="/images/blog/lumen/body.webp" alt="Lumen's Body view: 30 days of recovery bars with a sleep line, and cards comparing recovery after long and short sleep" width="1060" height="870" caption="Body. Seven hours of sleep is worth four points of recovery, for me."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96stwtd50905730b/body.webp" alt="Lumen's Body view: 30 days of recovery bars with a sleep line, and cards comparing recovery after long and short sleep" width="1060" height="870" caption="Body. Seven hours of sleep is worth four points of recovery, for me."}
 
 Screen & Work puts Screen Time next to the hours I logged in Toggl, "logged
 against lived", as the view calls it. It's also an honest record of this
 series: Rex is the top app by a distance, and ró is already on the list.
 
-::CaptionedImage{src="/images/blog/lumen/screen.webp" alt="Lumen's Screen & Work view: top apps led by Rex, screen time by hour and weekday, and logged work by project" width="1060" height="870" caption="Screen & Work. Rex first, then the browser."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96suam67d1212dc6/screen.webp" alt="Lumen's Screen & Work view: top apps led by Rex, screen time by hour and weekday, and logged work by project" width="1060" height="870" caption="Screen & Work. Rex first, then the browser."}
 
 There's also an **Ask** view that turns a question into SQL with a local model
 (`qwen2.5-coder:7b` through Ollama), so the obvious questions don't need a round
@@ -111,7 +104,7 @@ across every project, filterable by level and project. Most of it is life-os
 talking to itself, every sync and every replication tick, which turns out to
 be the fastest way to see why a number looks wrong.
 
-::CaptionedImage{src="/images/blog/lumen/logs.webp" alt="Lumen's Logs view: a table of events with time, project, level, event name and fields" width="1060" height="870" caption="Logs. Every project, one table."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96suoj092bddd5fa/logs.webp" alt="Lumen's Logs view: a table of events with time, project, level, event name and fields" width="1060" height="870" caption="Logs. Every project, one table."}
 
 **Code Factory.** I have a small software factory running as Claude cloud
 routines. Every night a triage loop scans my repos and files issues for what it
@@ -124,7 +117,7 @@ Review to Queued adds the label, and the PR column has a merge button. It reads
 GitHub live instead of going through the sync engine, because a control
 surface that's an hour stale is worse than none.
 
-::CaptionedImage{src="/images/blog/lumen/factory.webp" alt="Lumen's Code Factory board: counts for awaiting review, queued, building, in review, blocked and shipped, with issue cards below" width="1060" height="740" caption="Code Factory. Eight issues waiting on me, one being built."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sv3kcbfc0846e1/factory.webp" alt="Lumen's Code Factory board: counts for awaiting review, queued, building, in review, blocked and shipped, with issue cards below" width="1060" height="740" caption="Code Factory. Eight issues waiting on me, one being built."}
 
 The two loops run on different clocks on purpose. Triage runs once a day, so
 I review a night's findings in one sitting. Dispatch runs every hour, so

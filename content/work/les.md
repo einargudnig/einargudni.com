@@ -1,24 +1,3 @@
----
-title: "les: a native macOS RSS reader and read-it-later app, driven from the keyboard"
-slug: les
-client: Personal
-engagement: personal
-kind: product
-role: Sole developer; built it for my own use
-start: 2026-03-27
-stack:
-  - Swift
-  - AppKit
-  - GRDB
-  - SQLite FTS5
-  - WebKit
-summary: A native Mac app that keeps RSS feeds and saved articles in one local SQLite database, with an inbox, full-text search and vim-style keys for everything.
-outcome: Feeds, bookmarks, OPML import and export, FTS5 search and a keyboard help overlay, in about 4,500 lines of Swift across 26 files and 16 commits, with one dependency.
-related: []
-featured: false
-draft: false
----
-
 ## Problem
 
 I read a lot of things online: blog feeds, newsletters, and articles someone links me to. RSS readers handle the first. Read-it-later apps handle the second. I wanted both in one place, in one list, read the same way.
