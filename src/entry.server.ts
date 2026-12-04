@@ -18,5 +18,7 @@ export const prerender = [
   ...work
     .filter(({ draft }) => !draft)
     .map(({ slug }) => AppRoute.print(AppRoute.UseCase({ params: { slug } }))),
+  // The preview shell the Worker serves for every /preview/:type/:ref (see src/worker.ts).
+  "/preview/_/_",
   "/404",
 ];

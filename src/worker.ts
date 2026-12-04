@@ -12,6 +12,17 @@ export default {
     const fixed = endpoint(pathname);
     if (fixed) return fixed;
 
+    // The editor's preview pane: one prerendered shell for every entry, never cached, never indexed. The draft
+    // is read in the browser with the token in the URL.
+    if (pathname.startsWith("/preview/")) {
+      const shell = await env.ASSETS.fetch(new URL("/preview/_/_", request.url));
+      const headers = new Headers(shell.headers);
+      headers.set("cache-control", "no-store");
+      headers.set("x-robots-tag", "noindex, nofollow");
+      headers.set("referrer-policy", "no-referrer");
+      return new Response(shell.body, { status: shell.status, headers });
+    }
+
     const outcome = await Effect.runPromise(
       negotiate(request).pipe(
         Effect.provideService(

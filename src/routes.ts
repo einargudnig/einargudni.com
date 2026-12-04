@@ -47,6 +47,12 @@ export const AppRoute = Route.union({
   UseCase: Route.make("/use-cases/:slug", slugOf(publishedWork)),
   Uses: Route.make("/uses"),
   UsesFolder: Route.make("/uses/:folder", { params: { folder: UsesFolderSlug } }),
+  // The editor's preview pane (Efni admin). `_/_` is the prerendered shell; the Worker serves it for any
+  // /preview/:type/:ref, and the draft is read in the browser with `?token=`.
+  Preview: Route.make("/preview/:type/:reference", {
+    params: { type: Schema.String, reference: Schema.String },
+    search: { token: Schema.optional(Schema.String) },
+  }),
   NotFound: Route.make("/*"),
 });
 export type AppRoute = typeof AppRoute.Type;

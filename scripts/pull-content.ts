@@ -197,7 +197,11 @@ const pull = async (collection: Collection) => {
     live(collection.type),
     drafts(collection.type),
   ]);
-  const items = [...published, ...unpublished].toSorted((a, b) =>
+  // A draft nobody has named yet (the editor's "New" button makes one) has no page to build: leave it out.
+  const unnamed = unpublished.filter((item) => !item.slug);
+  if (unnamed.length > 0)
+    console.log(`pull-content: ${collection.type} skipped ${unnamed.length} draft without a slug`);
+  const items = [...published, ...unpublished.filter((item) => item.slug)].toSorted((a, b) =>
     (a.slug ?? "").localeCompare(b.slug ?? ""),
   );
   const dir = join("content", collection.dir);
