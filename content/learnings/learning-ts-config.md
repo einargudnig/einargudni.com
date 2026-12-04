@@ -1,10 +1,3 @@
----
-title: "tsconfig extra strictness"
-date: 2025-10-11
-topic: "TypeScript"
-tags: ["typescript"]
----
-
 ### TypeScript strictness
 
 TypeScript `strict` mode enables a set of stricter type checking options.

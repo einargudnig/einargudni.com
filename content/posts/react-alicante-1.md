@@ -1,9 +1,3 @@
----
-title: "React Alicante 2023 day 1"
-slug: "react-alicante-1"
-date: 2023-09-29
----
-
 ### Day one of React Alicante 2023
 
 Me and Ástráður my co-worker are on React Alicante, I'll add my own take aways from the talks and tell you more about this conference

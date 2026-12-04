@@ -1,9 +1,3 @@
----
-title: "tmux"
-slug: "tmux"
-date: 2024-10-11
----
-
 ## What is tmux?
 
 tmux is a [terminal multiplexer.](https://en.wikipedia.org/wiki/Terminal_multiplexer)

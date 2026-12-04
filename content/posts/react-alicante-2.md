@@ -1,9 +1,3 @@
----
-title: "React Alicante 2023 day 2"
-slug: "react-alicante-2"
-date: 2023-09-30
----
-
 ### Day two of React Alicante 2023
 
 We go again!

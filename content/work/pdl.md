@@ -1,18 +1,3 @@
----
-title: "pdl: a phone-first scoreboard for a weekly padel group"
-slug: "pdl"
-client: "Personal"
-engagement: "personal"
-kind: "product"
-role: "Sole developer; built it for my own use"
-start: 2026-04-21
-stack: ["React", "Vite", "StyleX", "Base UI", "Hono", "Zod", "Cloudflare Workers", "Cloudflare D1", "Alchemy", "Bun", "TypeScript"]
-summary: "An installable web app for my weekly padel group. Log who won and who lost from the court, and it keeps the standings, current streaks and match history, and rolls random pairings for the next game."
-outcome: "Live on a Cloudflare Worker with D1 behind basic auth. 22 tests run against a real local D1, and one check command (format, lint, typecheck, test, build) gates every push in CI."
-related: []
-featured: false
----
-
 ## Problem
 
 I play padel every week with the same group: me, Jói, Bjössi and Gísli. Padel is always two against two, so after a few weeks the obvious questions are who is actually winning, who is on a run and who should pair with whom tonight.

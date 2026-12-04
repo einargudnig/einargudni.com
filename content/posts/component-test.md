@@ -1,10 +1,3 @@
----
-title: "Testing Blog Components"
-slug: "component-test"
-date: 1992-03-24
-draft: true
----
-
 # Testing All Blog Components
 
 This post demonstrates all the custom components we've created for the blog.

@@ -1,9 +1,3 @@
----
-title: "barf"
-slug: "barf"
-date: 2025-08-08
----
-
 ## Big Ass Refactoring
 
 Large Language Models have kicked down the door in all our lives and they are

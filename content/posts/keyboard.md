@@ -1,9 +1,3 @@
----
-title: "keyboard"
-slug: "keyboard"
-date: 2025-06-08
----
-
 ## Keychron q8 pro
 
 I want to post more, so now I'm going to one shot a post about my

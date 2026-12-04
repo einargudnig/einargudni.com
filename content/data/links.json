@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Agentic coding is a trap",
+    "url": "https://larsfaye.com/articles/agentic-coding-is-a-trap",
+    "description": "The strongest case against the way most people use coding agents. Friction is where the learning happens, so removing all of it accrues cognitive debt you pay back later.",
+    "date": "2026-08-03T00:00:00.000Z",
+    "tags": [
+      "agents",
+      "dissent"
+    ]
+  },
+  {
+    "title": "Bones of the Software Factory",
+    "url": "https://blog.exe.dev/bones-of-the-software-factory",
+    "description": "Crawshaw on building an engineering org around agents — and the rare honest note that nobody has this figured out yet. \"Be wary of anyone telling you they know how to do it.\"",
+    "date": "2026-08-03T00:00:00.000Z",
+    "tags": [
+      "agents",
+      "software-factory"
+    ]
+  },
+  {
+    "title": "Getting a coding agent to work for 13 days straight",
+    "url": "https://x.com/simonlast/status/2044129575962325337",
+    "description": "Self-verification is the thing that makes long autonomous runs work: the agent has to end-to-end verify its own output. Design the testing layers so it can loop on them without you.",
+    "date": "2026-08-03T00:00:00.000Z",
+    "tags": [
+      "agents",
+      "verification"
+    ]
+  },
+  {
+    "title": "Durable Objects series",
+    "url": "https://databaseschool.com/series/durable-objects",
+    "description": "Aaron Francis's free series on what Durable Objects actually are, the platform guarantees they give you, and the patterns they open up. Free, and the best structured intro to the primitive.",
+    "date": "2026-08-03T00:00:00.000Z",
+    "tags": [
+      "cloudflare",
+      "durable-objects"
+    ]
+  },
+  {
+    "title": "The Left Right game",
+    "url": "https://en.wikipedia.org/wiki/The_Left_Right_Game",
+    "description": "Very interesting and fun podcast series. The story is great, sound engineered so the production quality is top notch. I was hooked from the very beginning.",
+    "date": "2026-06-16T00:00:00.000Z",
+    "tags": [
+      "podcast"
+    ]
+  },
+  {
+    "title": "LLM Knowledge Bases",
+    "url": "https://x.com/karpathy/status/2039805659525644595",
+    "description": "Karpathy on spending token throughput manipulating knowledge rather than code — using models to build personal knowledge bases per research topic. The seed most second-brain agent setups grew from.",
+    "date": "2026-08-03T00:00:00.000Z",
+    "tags": [
+      "knowledge",
+      "second-brain"
+    ]
+  },
+  {
+    "title": "Octopuses have three hearts",
+    "url": "https://www.scientificamerican.com/article/octopus-hearts/",
+    "description": "Two pump blood to the gills, one to the body — and the body one stops when they swim. That's part of why they prefer crawling: swimming is genuinely exhausting for them.",
+    "date": "2026-06-05T00:00:00.000Z",
+    "tags": [
+      "biology"
+    ]
+  },
+  {
+    "title": "What we learned removing 80% of the Claude Code system prompt",
+    "url": "https://x.com/trq212/status/2080710971228918066",
+    "description": "Anthropic on writing system prompts, skills and CLAUDE.md files for newer models. The short version: newer models need less scaffolding, and most prompt bloat is actively harmful.",
+    "date": "2026-08-03T00:00:00.000Z",
+    "tags": [
+      "claude-code",
+      "prompting"
+    ]
+  }
+]

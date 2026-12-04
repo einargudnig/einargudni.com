@@ -1,9 +1,3 @@
----
-title: "personal software in the agent era 2/x: life-os and Lumen"
-slug: "personal-software-lumen"
-date: 2026-10-23
----
-
 The [first post in this series](/blog/personal-software-jstop) was about jstop,
 a menu bar app that does one small thing. This one is the opposite: the biggest
 piece of personal software I have, and the one I'd miss most if it disappeared.

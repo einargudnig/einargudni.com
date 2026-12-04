@@ -1,18 +1,3 @@
----
-title: "life-os: one SQLite store for my health, work and task data, readable by agents, apps and this site"
-slug: "life-os"
-client: "Personal"
-engagement: "personal"
-kind: "product"
-role: "Sole developer; built it for my own use"
-start: 2026-06-21
-stack: ["TypeScript", "Bun", "SQLite", "Drizzle ORM", "Hono", "ArkType", "Effect", "Model Context Protocol", "Cloudflare Workers", "Cloudflare D1", "Alchemy", "React", "Vite", "Tauri", "Ollama"]
-summary: "A personal data store. A collector on my Mac syncs Whoop, Strava, calendar, Things, GitHub and six more sources into one SQLite file, then serves it to agents over MCP, to apps over an HTTP API and to this site."
-outcome: "14 connectors across 11 sources, an MCP server, a /v1 read API on Cloudflare backed by a D1 replica, a Tauri desktop app, and 262 tests over 135 commits. It feeds the Whoop numbers on this site."
-related: []
-featured: false
----
-
 ## Problem
 
 My data was spread across a dozen apps. Recovery and sleep in Whoop, runs in Strava, meetings in Google Calendar, tasks in Things and Asana, time in Toggl, code in GitHub, notes in Obsidian, and screen time locked inside macOS. Each app answers questions about itself. None of them answers "does a late night on my laptop show up in tomorrow's recovery?"

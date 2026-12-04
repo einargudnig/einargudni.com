@@ -1,9 +1,3 @@
----
-title: "Aeropress"
-slug: "aeropress"
-date: 2024-04-04
----
-
 I am by no means a coffee expert, but I would label myself a big hobbyist. I
 love a good cup of coffee but I'm also interested in the brewing, the methods,
 different tools, different beans, etc.

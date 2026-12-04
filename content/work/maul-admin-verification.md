@@ -1,19 +1,3 @@
----
-title: "Proof over trust — letting an agent verify Maul's admin app"
-slug: "maul-admin-verification"
-client: "Maul"
-clientUrl: "https://maul.is"
-engagement: "in-house"
-kind: "agent"
-role: "Software developer"
-start: 2026-09-02
-stack: ["TypeScript", "Playwright", "Node.js", "React Router", "Vitest", "oxlint"]
-summary: "A harness that lets an agent drive Maul's admin app in a headless browser and come back with evidence, a feature map that tells it where everything is, and an /opinions page that writes down how we build."
-outcome: "Writing the feature map found five real product bugs before any test existed, including an edit form that silently wiped a company's billing discount."
-related: []
-featured: true
----
-
 _This was a team effort at Maul. I was part of the team that built it, and this is my account of the work._
 
 ## Problem

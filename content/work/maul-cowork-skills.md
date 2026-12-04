@@ -1,19 +1,3 @@
----
-title: "Claude plugins and skills for the Maul team"
-slug: "maul-cowork-skills"
-client: "Maul"
-clientUrl: "https://maul.is"
-engagement: "in-house"
-kind: "agent"
-role: "Software developer"
-start: 2026-06-01
-stack: ["Claude Code plugins", "Agent Skills", "Claude Cowork", "MCP", "claude plugin eval", "TypeScript", "Vitest", "Bash", "Notion"]
-summary: "A private plugin marketplace that gives everyone at Maul the same Claude skills, from brand assets to order cutoffs, with a shared core plugin and evals that show what each skill adds."
-outcome: "maul-core 0.7.0 passed 6/6 eval cases over 36 runs with a mean +83 delta against the same model without the plugin, and its time-rules reference is generated from live code."
-related: []
-featured: true
----
-
 _This was a team effort at Maul. I was part of the team that built it, and this is my account of the work._
 
 ## Problem

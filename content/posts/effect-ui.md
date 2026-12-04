@@ -1,9 +1,3 @@
----
-title: "Moving this site to Effect UI"
-slug: "effect-ui"
-date: 2026-11-27
----
-
 This site used to be TanStack Start and React. It is now built with
 [Effect UI](https://ui.effect.website), a UI framework from the Effect team that
 is still in public preview. You are reading the result.

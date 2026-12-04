@@ -1,9 +1,3 @@
----
-title: "sól og bjór"
-slug: "sologbjor"
-date: 2026-06-10
----
-
 Reykjavík gets sun like other cities get snow days. Rarely, suddenly, and
 everyone drops what they're doing.
 

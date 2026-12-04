@@ -1,9 +1,3 @@
----
-title: "personal software in the agent era 1/x: jstop"
-slug: "personal-software-jstop"
-date: 2026-10-15
----
-
 Robin Sloan once wrote that
 [an app can be a home-cooked meal](https://www.robinsloan.com/notes/home-cooked-app/):
 something you make for the people you love, not for a market. For a long time

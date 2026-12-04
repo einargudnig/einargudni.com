@@ -11,9 +11,11 @@ import { tokenize } from "./lib/highlighter.ts";
 import { ContentIslands } from "./src/content/islands.ts";
 import { STATIC_PATHS } from "./src/static-paths.ts";
 
-// Velite runs before vite in the build script, so its output is on disk here.
+// content/data is written by scripts/pull-content.ts, which runs before vite in the build script.
 const readCollection = <T extends { slug: string }>(collection: string) =>
-  JSON.parse(readFileSync(new URL(`./.velite/${collection}.json`, import.meta.url), "utf8")) as T[];
+  JSON.parse(
+    readFileSync(new URL(`./content/data/${collection}.json`, import.meta.url), "utf8"),
+  ) as T[];
 
 const slugs = (collection: string) => readCollection(collection).map(({ slug }) => slug);
 
@@ -48,9 +50,8 @@ if (deadLinks.length > 0) {
 
 // Compiles each content file to `{ document, code }`: the Effect UI document,
 // and every code block's highlighted tokens in document order. Highlighting
-// here means no page ever ships a highlighter. Frontmatter belongs to velite,
-// which reads lists and dates the Effect UI parser deliberately doesn't, so
-// it's stripped first. Source outside the island vocabulary fails the build.
+// here means no page ever ships a highlighter. Source outside the island
+// vocabulary fails the build.
 const codeBlocks = (blocks: ReadonlyArray<Markdown.Block>): ReadonlyArray<Markdown.CodeBlock> =>
   blocks.flatMap((block) => {
     switch (block._tag) {
@@ -66,13 +67,18 @@ const codeBlocks = (blocks: ReadonlyArray<Markdown.Block>): ReadonlyArray<Markdo
     }
   });
 
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
-
 // A draft case study isn't published (lib/work.ts), but GetContent's glob
 // still bundles every content file. In a build its module is an empty document,
 // so neither its prose nor its CHECK notes reach dist/client.
-const isDraftWork = (id: string, frontmatter: string) =>
-  id.includes("/content/work/") && /^draft:\s*true\s*$/m.test(frontmatter);
+const draftWork = new Set(
+  readCollection<{ slug: string; draft: boolean }>("work")
+    .filter(({ draft }) => draft)
+    .map(({ slug }) => slug),
+);
+const isDraftWork = (id: string) => {
+  const match = /\/content\/work\/([^/]+)\.md$/.exec(id);
+  return match !== null && draftWork.has(match[1] ?? "");
+};
 
 let building = false;
 const content: Plugin = {
@@ -83,8 +89,7 @@ const content: Plugin = {
   },
   async transform(source, id) {
     if (!id.endsWith(".md") || !id.includes("/content/")) return;
-    const frontmatter = FRONTMATTER.exec(source)?.[1] ?? "";
-    const body = building && isDraftWork(id, frontmatter) ? "" : source.replace(FRONTMATTER, "");
+    const body = building && isDraftWork(id) ? "" : source;
     const document = MarkdownParser.parseMarkdown(body, { islands: ContentIslands });
     const code = await Promise.all(
       codeBlocks(document.blocks).map(({ value, language }) =>
@@ -105,9 +110,9 @@ const inlineEditionScript: Plugin = {
     html.replace("<!--edition-script-->", `<script>${editionScript}</script>`),
 };
 
-// Pages read velite's collections through `virtual:content`, which leaves out
-// each entry's raw `body`. Importing `@/.velite` from a page would ship every
-// post's source to every visitor.
+// Pages read the collections through `virtual:content`, which leaves out
+// each entry's raw `body`. Importing `@/src/content/data` from a page would
+// ship every post's source to every visitor.
 const COLLECTIONS = ["posts", "deepDives", "work", "learnings", "links", "quotes"];
 const contentIndex: Plugin = {
   name: "content-index",
@@ -115,7 +120,7 @@ const contentIndex: Plugin = {
   load(id) {
     if (id !== "\0virtual:content") return;
     return COLLECTIONS.map((name) => {
-      const file = fileURLToPath(new URL(`./.velite/${name}.json`, import.meta.url));
+      const file = fileURLToPath(new URL(`./content/data/${name}.json`, import.meta.url));
       this.addWatchFile(file);
       const entries = (
         JSON.parse(readFileSync(file, "utf8")) as Array<Record<string, unknown>>

@@ -1,19 +1,3 @@
----
-title: "An embedded AI assistant for Gigover"
-slug: "gigover-assistant"
-client: "Gigover"
-clientUrl: "https://gigover.com"
-engagement: "freelance"
-kind: "agent"
-role: "Contract full-stack engineer"
-start: 2026-06-05
-stack: ["Gemini", "Firebase Cloud Functions", "Firebase Auth", "Realtime Database", "Cloud Logging", "TypeScript", "React", "Chakra UI"]
-summary: "A streaming chat assistant inside the Gigover web app. It answers product and PMBoK questions, compares bids and drafts work orders from site photos. It runs on Gemini behind an authenticated Firebase callable."
-outcome: "Live in production behind an allowlist, gated by an LLM-judged eval in CI (22/22, 4.95/5), with spend capped per user and globally."
-related: []
-featured: true
----
-
 ## Problem
 
 Gigover wanted an AI assistant inside the web app. The spec I was handed assumed Perplexity sonar-pro, proxied through the Java backend, with per-user token metering, a "gas gauge" in the UI and a resale markup on top.
