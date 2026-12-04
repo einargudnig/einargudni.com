@@ -1,8 +1,7 @@
 ---
 title: "the day an agent quit every app on my mac with one word"
-slug: pkill-cat
-date: "2026-10-15"
-draft: false
+slug: "pkill-cat"
+date: 2026-10-15
 ---
 
 I was watching a coding agent work on a redesign for [Eggó](https://eggo.is).

@@ -1,6 +1,6 @@
 ---
-title: Aeropress
-slug: aeropress
+title: "Aeropress"
+slug: "aeropress"
 date: 2024-04-04
 ---
 

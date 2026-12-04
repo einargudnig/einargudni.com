@@ -1,31 +1,17 @@
 ---
 title: "Sterkir pabbar: a scoped AI assistant inside a coaching platform for dads"
-slug: sterkir-pabbar
-client: Sterkir pabbar
-clientUrl: https://sterkirpabbar.is
-engagement: freelance
-kind: agent
-role: Sole developer, from landing page design to members' app and assistant
+slug: "sterkir-pabbar"
+client: "Sterkir pabbar"
+clientUrl: "https://sterkirpabbar.is"
+engagement: "freelance"
+kind: "agent"
+role: "Sole developer, from landing page design to members' app and assistant"
 start: 2026-07-26
-stack:
-  - Astro
-  - Tailwind CSS v4
-  - Sanity
-  - React Router
-  - Clerk
-  - Neon Postgres
-  - Drizzle
-  - Zod
-  - Vitest
-  - Vercel AI SDK
-  - Vercel AI Gateway
-  - OpenAI
-  - Vercel
-summary: A landing page and members' app for an Icelandic coach who trains dads, with an AI assistant that answers members from their own plan, their macros and the coach's FAQs, and refuses everything else.
-outcome: Landing page live on HTTPS with a CMS the coach edits himself; members' app in production at app.sterkirpabbar.is; assistant passing 57 of 63 acceptance evals with zero critical failures.
+stack: ["Astro", "Tailwind CSS v4", "Sanity", "React Router", "Clerk", "Neon Postgres", "Drizzle", "Zod", "Vitest", "Vercel AI SDK", "Vercel AI Gateway", "OpenAI", "Vercel"]
+summary: "A landing page and members' app for an Icelandic coach who trains dads, with an AI assistant that answers members from their own plan, their macros and the coach's FAQs, and refuses everything else."
+outcome: "Landing page live on HTTPS with a CMS the coach edits himself; members' app in production at app.sterkirpabbar.is; assistant passing 57 of 63 acceptance evals with zero critical failures."
 related: []
 featured: true
-draft: false
 ---
 
 ## Problem

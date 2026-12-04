@@ -1,18 +1,17 @@
 ---
-title: A read-only agent harness over Maul's production MCP server
-slug: maul-agent-harness
-client: Maul
-clientUrl: https://maul.is
-engagement: in-house
-kind: agent
-role: Software developer
+title: "A read-only agent harness over Maul's production MCP server"
+slug: "maul-agent-harness"
+client: "Maul"
+clientUrl: "https://maul.is"
+engagement: "in-house"
+kind: "agent"
+role: "Software developer"
 start: 2026-04-13
-stack: [TypeScript, Node.js, Anthropic API, Model Context Protocol, AWS Lambda]
-summary: A self-hosted agentic loop on the Anthropic API that talks to Maul's production MCP server, hides every write tool from the model, and ships as a CLI anyone on the team can run.
-outcome: Replaced a managed-agents prototype with a thin CLI client that discovers the server's 32 tools at startup and filters out the 3 that write, so the model can only read.
+stack: ["TypeScript", "Node.js", "Anthropic API", "Model Context Protocol", "AWS Lambda"]
+summary: "A self-hosted agentic loop on the Anthropic API that talks to Maul's production MCP server, hides every write tool from the model, and ships as a CLI anyone on the team can run."
+outcome: "Replaced a managed-agents prototype with a thin CLI client that discovers the server's 32 tools at startup and filters out the 3 that write, so the model can only read."
 related: []
 featured: false
-draft: false
 ---
 
 _This was a team effort at Maul. I was part of the team that built it, and this is my account of the work._

@@ -1,22 +1,16 @@
 ---
 title: "jstop: a macOS menu bar app that lists, kills and opens running Node, Bun and Deno processes"
-slug: jstop
-client: Personal
-engagement: personal
-kind: product
-role: Sole developer; built it for my own use
+slug: "jstop"
+client: "Personal"
+engagement: "personal"
+kind: "product"
+role: "Sole developer; built it for my own use"
 start: 2026-03-03
-stack:
-  - Swift
-  - SwiftUI
-  - XcodeGen
-  - GitHub Actions
-  - Remotion
-summary: A native macOS menu bar app that shows every running node, bun and deno process with its ports, framework and uptime, and lets me kill it or open its dev server in one click.
-outcome: Open source on GitHub with four tagged releases, 21 unit tests run in CI on every push, detection for 25 frameworks and tools, and a script that builds and installs it into /Applications.
+stack: ["Swift", "SwiftUI", "XcodeGen", "GitHub Actions", "Remotion"]
+summary: "A native macOS menu bar app that shows every running node, bun and deno process with its ports, framework and uptime, and lets me kill it or open its dev server in one click."
+outcome: "Open source on GitHub with four tagged releases, 21 unit tests run in CI on every push, detection for 25 frameworks and tools, and a script that builds and installs it into /Applications."
 related: []
 featured: false
-draft: false
 ---
 
 ## Problem

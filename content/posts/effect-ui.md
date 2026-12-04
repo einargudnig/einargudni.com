@@ -1,6 +1,6 @@
 ---
-title: Moving this site to Effect UI
-slug: effect-ui
+title: "Moving this site to Effect UI"
+slug: "effect-ui"
 date: 2026-11-27
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: React Alicante 2023 day 2
-slug: react-alicante-2
+title: "React Alicante 2023 day 2"
+slug: "react-alicante-2"
 date: 2023-09-30
 ---
 
@@ -9,7 +9,7 @@ date: 2023-09-30
 We go again!
 This is the second day of the conference, the first day was great. Met a lot of great people, shout-out to Malik, Edward and Emil for the dinner.
 
-::CaptionedImage{src="/images/blog/react-alicante/reactalicante.png" alt="React Alicante conference logo" width="542" height="201" caption="React Alicante 2023 Conference"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sw6g242956c80b/reactalicante.png" alt="React Alicante conference logo" width="542" height="201" caption="React Alicante 2023 Conference"}
 
 Again, I will share my take aways below. These take aways are not a description of the talk, and some of them might even be from me mis-understading things.
 So read them with a grain of salt.

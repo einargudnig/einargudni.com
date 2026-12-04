@@ -1,6 +1,6 @@
 ---
-title: Gigover landing page
-slug: gigover
+title: "Gigover landing page"
+slug: "gigover"
 date: 2024-06-28
 ---
 

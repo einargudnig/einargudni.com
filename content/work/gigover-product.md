@@ -1,18 +1,17 @@
 ---
-title: Gigover product engineering
-slug: gigover-product
-client: Gigover
-clientUrl: https://gigover.com
-engagement: freelance
-kind: product
-role: Contract full-stack engineer
+title: "Gigover product engineering"
+slug: "gigover-product"
+client: "Gigover"
+clientUrl: "https://gigover.com"
+engagement: "freelance"
+kind: "product"
+role: "Contract full-stack engineer"
 start: 2023-01-01
-stack: [React, TypeScript, Chakra UI, TanStack Query, Vite, Zod, Firebase, Cloud Functions, Java, Spring MVC, MySQL]
-summary: Long-running freelance work on Gigover, a construction and project-management SaaS. The web app, its API layer, Firebase functions and the marketing site.
-outcome: One checked error contract across 55 mutations, a 42% smaller main bundle, a test suite that grew from 892 to 1001, and a rebuilt landing page.
+stack: ["React", "TypeScript", "Chakra UI", "TanStack Query", "Vite", "Zod", "Firebase", "Cloud Functions", "Java", "Spring MVC", "MySQL"]
+summary: "Long-running freelance work on Gigover, a construction and project-management SaaS. The web app, its API layer, Firebase functions and the marketing site."
+outcome: "One checked error contract across 55 mutations, a 42% smaller main bundle, a test suite that grew from 892 to 1001, and a rebuilt landing page."
 related: ["/blog/gigover"]
 featured: false
-draft: false
 ---
 
 ## Problem

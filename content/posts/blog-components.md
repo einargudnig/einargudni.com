@@ -1,9 +1,8 @@
 ---
 title: "Using Blog Components"
-publishedAt: "1992-03-24"
-summary: "A comprehensive guide to using the custom MDX components in your blog posts"
-date: "1992-03-24"
 slug: "blog-components"
+date: 1992-03-24
+description: "A comprehensive guide to using the custom MDX components in your blog posts"
 draft: true
 ---
 

@@ -53,6 +53,13 @@ types infer too widely and mounting fails to typecheck.
 
 ### Content
 
+0. **Source of truth**: Efni (https://cms.einargudni.com, project `einargudni`) owns the
+   content. `scripts/pull-content.ts` writes `content/<collection>/<slug>.md` from it,
+   and `bun run build` runs it first when `EFNI_URL`, `EFNI_DELIVERY_KEY` and
+   `EFNI_MANAGEMENT_KEY` are set (put them in `.env.local`); without them the files
+   already on disk are used, which is how CI builds. `bun run content:pull` runs it
+   on its own and fails if unconfigured. Edit content in Efni, then pull and commit
+   the files; an edit made only in `content/` is overwritten by the next pull.
 1. **Collections** (`velite.config.ts`): `posts`, `learnings`, `deepDives`,
    `work`, `links`, `quotes`. Only `.md` files are read.
 2. **Metadata**: Velite writes typed output to `.velite/`. The client never

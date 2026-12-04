@@ -1,18 +1,17 @@
 ---
-title: Draft with AI for Gigover's create forms
-slug: gigover-draft-with-ai
-client: Gigover
-clientUrl: https://gigover.com
-engagement: freelance
-kind: agent
-role: Contract full-stack engineer
+title: "Draft with AI for Gigover's create forms"
+slug: "gigover-draft-with-ai"
+client: "Gigover"
+clientUrl: "https://gigover.com"
+engagement: "freelance"
+kind: "agent"
+role: "Contract full-stack engineer"
 start: 2026-09-06
-stack: [Gemini, Firebase Cloud Functions, TypeScript, React, Chakra UI, React Hook Form, Zod]
-summary: Free text in, pre-filled form out. A Gemini callable picks the right template and fills tasks, tenders, bids, locations and resources, and a person reviews before anything is saved.
-outcome: Five draft callables in production behind the assistant allowlist, with schema-checked prompt rules, a relative-date fix and an acceptance eval harness.
+stack: ["Gemini", "Firebase Cloud Functions", "TypeScript", "React", "Chakra UI", "React Hook Form", "Zod"]
+summary: "Free text in, pre-filled form out. A Gemini callable picks the right template and fills tasks, tenders, bids, locations and resources, and a person reviews before anything is saved."
+outcome: "Five draft callables in production behind the assistant allowlist, with schema-checked prompt rules, a relative-date fix and an acceptance eval harness."
 related: []
 featured: true
-draft: false
 ---
 
 ## Problem

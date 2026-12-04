@@ -1,6 +1,6 @@
 ---
-title: karabiner
-slug: karabiner
+title: "karabiner"
+slug: "karabiner"
 date: 2026-02-10
 ---
 

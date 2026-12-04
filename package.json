@@ -10,7 +10,8 @@
   },
   "scripts": {
     "dev": "velite --watch & vite dev",
-    "build": "velite && bun run og && vite build",
+    "build": "bun scripts/pull-content.ts && velite && bun run og && vite build",
+    "content:pull": "bun scripts/pull-content.ts --require",
     "preview": "wrangler dev",
     "bump-effect-ui": "bun scripts/bump-effect-ui.ts",
     "deploy": "bun run build && wrangler deploy",

@@ -1,9 +1,9 @@
 ---
 title: "CSS Variables In-Depth"
-slug: css-variables-in-depth
+slug: "css-variables-in-depth"
 date: 2025-09-25
-topic: CSS
-tags: [css, theming]
+topic: "CSS"
+tags: ["css", "theming"]
 draft: true
 ---
 

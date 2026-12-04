@@ -1,8 +1,8 @@
 ---
 title: "Union destructuring"
 date: 2025-11-04
-topic: typescript
-tags: [typescript, union]
+topic: "typescript"
+tags: ["typescript", "union"]
 ---
 
 ### Destructuring Union in TypeScript

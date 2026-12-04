@@ -1,9 +1,9 @@
 ---
 title: "react-router middleware"
 date: 2025-10-22
-topic: react-router
-tags: [react-router, middleware]
-deepDiveSlug: middleware-rr7
+topic: "react-router"
+tags: ["react-router", "middleware"]
+deepDiveSlug: "middleware-rr7"
 ---
 
 ### React router middleware

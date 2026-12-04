@@ -1,8 +1,8 @@
 ---
 title: "in JavaScript operator"
 date: 2025-10-26
-topic: JavaScript
-tags: [javascript]
+topic: "JavaScript"
+tags: ["javascript"]
 ---
 
 ### `in` JavaScript operator

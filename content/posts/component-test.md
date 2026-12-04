@@ -1,6 +1,6 @@
 ---
-title: Testing Blog Components
-slug: component-test
+title: "Testing Blog Components"
+slug: "component-test"
 date: 1992-03-24
 draft: true
 ---

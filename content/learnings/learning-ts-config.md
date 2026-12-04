@@ -1,8 +1,8 @@
 ---
 title: "tsconfig extra strictness"
 date: 2025-10-11
-topic: TypeScript
-tags: [typescript]
+topic: "TypeScript"
+tags: ["typescript"]
 ---
 
 ### TypeScript strictness

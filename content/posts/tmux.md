@@ -1,6 +1,6 @@
 ---
-title: tmux
-slug: tmux
+title: "tmux"
+slug: "tmux"
 date: 2024-10-11
 ---
 
@@ -85,7 +85,7 @@ I can easily switch between sessions and in the sessions I have opened tabs
 for the projects I need I can easily context switch but still be in the scope
 I want to.
 
-::CaptionedImage{src="/images/blog/tmux/tmux.gif" alt="Animated GIF showing tmux in action" width="1042" height="401" caption="My tmux setup with multiple sessions and windows"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sy07fade2e2e4f/tmux.gif" alt="Animated GIF showing tmux in action" width="1042" height="401" caption="My tmux setup with multiple sessions and windows"}
 
 Here is a small GIF of my tmux 'setup'. I have the three session named personal,
 maul, and gigover. Each of these sessions has the window that I most use. I

@@ -1,6 +1,6 @@
 ---
-title: keyboard
-slug: keyboard
+title: "keyboard"
+slug: "keyboard"
 date: 2025-06-08
 ---
 
@@ -16,7 +16,7 @@ all of it is so satisfying.
 
 Now I have Keychorn Q8 Pro that I use at home. I've made some updates to it.
 
-::CaptionedImage{src="/images/blog/keyboard/topView.jpeg" alt="Top view of the keyboard" width="521" height="200.5" caption="Top view of my Keychron Q8 Pro keyboard with custom keycaps"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sp8437d38069ac/topView.jpeg" alt="Top view of the keyboard" width="521" height="200.5" caption="Top view of my Keychron Q8 Pro keyboard with custom keycaps"}
 
 I added an acoustic foam kit, which consists of three piecse of foam that you
 put inside the case. The foam is made of Poron and XPE material.
@@ -50,7 +50,7 @@ All these foams help to reduce the echo.
 - \- Side printed
 :::
 
-::CaptionedImage{src="/images/blog/keyboard/sideView.jpeg" alt="Side view of the keyboard" width="521" height="200.5"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sppuda294d874e/sideView.jpeg" alt="Side view of the keyboard" width="521" height="200.5"}
 
 I've made some minor configrations to this keyboard, so the right side space
 bar is enter, the right side fn2 is backspace. This allowes me to use the
@@ -59,7 +59,7 @@ right.
 
 Enjoy this point and shoot iphone 14 pro video 🫡
 
-::VideoEmbed{src="/images/blog/keyboard/test.mp4" title="Keychron Q8 Pro sound test" caption="Quick iPhone 14 Pro sound test." aspectRatio="16:9"}
+::VideoEmbed{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sqmd1eea400e5f/test.mp4" title="Keychron Q8 Pro sound test" caption="Quick iPhone 14 Pro sound test." aspectRatio="16:9"}
 
 I have also created a rules with karabiner that supercharge any keyboard, I'll
 leave that for a later post. All of the kudos goes to Max Stoiber.

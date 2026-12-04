@@ -1,10 +1,9 @@
 ---
 title: "Middleware - React router"
-slug: middleware-rr7
+slug: "middleware-rr7"
 date: 2025-12-20
-topic: React
-tags: [react, react-router, middleware]
-draft: false
+topic: "React"
+tags: ["react", "react-router", "middleware"]
 ---
 
 ## Middleware in general
