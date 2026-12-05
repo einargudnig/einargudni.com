@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "recovery": {
-    "score": 57,
-    "hrv": 57,
-    "rhr": 43
+    "score": 72,
+    "hrv": 55,
+    "rhr": 44
   },
   "sleep": {
-    "performance": 56,
-    "hours": 4.85
+    "performance": 78,
+    "hours": 8.4
   },
-  "strain": 0.8,
+  "strain": 0.5,
   "trends": {
     "days": 30,
     "avgRecovery": 64,
-    "avgSleep": 6,
+    "avgSleep": 6.1,
     "workouts": 15
   },
   "insight": {
-    "afterGood": 67,
-    "afterShort": 64,
-    "sleepDelta": 3,
+    "afterGood": 68,
+    "afterShort": 63,
+    "sleepDelta": 5,
     "enough": true
   }
 }
