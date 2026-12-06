@@ -14,7 +14,7 @@
     "content:pull": "bun scripts/pull-content.ts --require",
     "preview": "wrangler dev",
     "bump-effect-ui": "bun scripts/bump-effect-ui.ts",
-    "deploy": "bun run build && wrangler deploy",
+    "deploy": "bun run build && alchemy deploy --stage prod --adopt --no-input",
     "og": "bun scripts/generate-og.mjs",
     "snapshot": "bun scripts/refresh-life-os.ts",
     "lint": "oxlint --deny-warnings",
@@ -41,6 +41,8 @@
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.87",
+    "@effect/platform-bun": "4.1.4",
     "@effect/platform-node": "4.1.4",
     "@effect/ui-devtools": "file:./vendor/effect-ui-devtools-859a30f.tgz",
     "@effect/vitest": "4.1.4",
@@ -49,6 +51,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/bun": "^1.3.6",
     "@types/node": "^24",
+    "alchemy": "2.0.0-beta.87",
     "happy-dom": "21.0.4",
     "oxfmt": "^0.20.0",
     "oxlint": "^1.53.0",

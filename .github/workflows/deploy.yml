@@ -23,10 +23,14 @@ jobs:
       EFNI_URL: ${{ vars.EFNI_URL }}
       EFNI_DELIVERY_KEY: ${{ secrets.EFNI_DELIVERY_KEY }}
       EFNI_MANAGEMENT_KEY: ${{ secrets.EFNI_MANAGEMENT_KEY }}
+      EFNI_WEBHOOK_SECRET: ${{ secrets.EFNI_WEBHOOK_SECRET }}
+      DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      # The Worker's own secrets, which alchemy.run.ts reads from .env.prod.
+      - run: printf 'EFNI_WEBHOOK_SECRET=%s\nDISPATCH_TOKEN=%s\n' "$EFNI_WEBHOOK_SECRET" "$DISPATCH_TOKEN" > .env.prod
       - run: bun run deploy

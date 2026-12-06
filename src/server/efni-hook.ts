@@ -35,11 +35,10 @@ const verified = async (secret: string, header: string, body: string, now: numbe
 
 export const efniHook = async (
   request: Request,
-  env: Pick<Env, "EFNI_WEBHOOK_SECRET" | "GITHUB_DISPATCH_TOKEN">,
+  env: Pick<Env, "EFNI_WEBHOOK_SECRET" | "DISPATCH_TOKEN">,
 ): Promise<Response> => {
   if (request.method !== "POST") return new Response(null, { status: 405 });
-  if (!env.EFNI_WEBHOOK_SECRET || !env.GITHUB_DISPATCH_TOKEN)
-    return new Response(null, { status: 503 });
+  if (!env.EFNI_WEBHOOK_SECRET || !env.DISPATCH_TOKEN) return new Response(null, { status: 503 });
   const body = await request.text();
   const ok = await verified(
     env.EFNI_WEBHOOK_SECRET,
@@ -55,7 +54,7 @@ export const efniHook = async (
   const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/dispatches`, {
     method: "POST",
     headers: {
-      authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+      authorization: `Bearer ${env.DISPATCH_TOKEN}`,
       accept: "application/vnd.github+json",
       "user-agent": "einargudni-com-efni-hook",
       "content-type": "application/json",

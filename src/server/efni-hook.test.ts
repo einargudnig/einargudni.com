@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { efniHook } from "./efni-hook.ts";
 
-const env = { EFNI_WEBHOOK_SECRET: "whsec", GITHUB_DISPATCH_TOKEN: "ghp" };
+const env = { EFNI_WEBHOOK_SECRET: "whsec", DISPATCH_TOKEN: "ghp" };
 
 const sign = async (body: string, at = Math.floor(Date.now() / 1000), secret = "whsec") => {
   const key = await crypto.subtle.importKey(
