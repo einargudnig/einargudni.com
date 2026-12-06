@@ -50,7 +50,9 @@ export function AddQuote({ onBack }: AddQuoteProps) {
         {failure ? (
           <Text color="red">Not saved: {failure}</Text>
         ) : (
-          <Text color="green">Published to Efni as {saved}. It goes live on the next site build.</Text>
+          <Text color="green">
+            Published to Efni as {saved}. It goes live on the next site build.
+          </Text>
         )}
         <Text color="gray" dimColor>
           Press Enter to continue...

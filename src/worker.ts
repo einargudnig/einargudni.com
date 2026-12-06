@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 import { Assets, negotiate } from "@/lib/negotiation";
+import { efniHook } from "./server/efni-hook.ts";
 import { endpoint } from "./server/endpoints.ts";
 
 // Pages are prerendered into dist/client and served by the assets binding.
@@ -9,6 +10,7 @@ import { endpoint } from "./server/endpoints.ts";
 export default {
   fetch: async (request, env) => {
     const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/efni-hook") return efniHook(request, env);
     const fixed = endpoint(pathname);
     if (fixed) return fixed;
 
