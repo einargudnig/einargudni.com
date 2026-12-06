@@ -22,5 +22,5 @@
     "rewriteRelativeImportExtensions": true
   },
   "include": ["src/**/*.ts", "lib/**/*", "scripts/**/*", "convex/**/*", "*.ts"],
-  "exclude": ["node_modules", "tools", "dist", ".velite"]
+  "exclude": ["node_modules", "tools", "dist"]
 }

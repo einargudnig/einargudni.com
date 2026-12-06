@@ -1,12 +1,3 @@
----
-title: "React Server Components: A Deep Dive"
-slug: react-server-components-deep-dive
-date: 2025-10-02
-topic: React
-tags: [react, nextjs, rsc, streaming]
-draft: true
----
-
 This explainer covers server and client boundaries, flight protocol basics, and streaming.
 
 ## Server/Client Boundaries

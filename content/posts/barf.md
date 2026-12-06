@@ -1,9 +1,3 @@
----
-title: barf
-slug: barf
-date: 2025-08-08
----
-
 ## Big Ass Refactoring
 
 Large Language Models have kicked down the door in all our lives and they are
@@ -40,17 +34,17 @@ updating all the packages.
 
 This would have taken me months to do manually.
 
-::CaptionedImage{src="/images/blog/barf/commits.png" alt="Refactor example showing commit history" width="521" height="200.5" caption="146 commits during the refactoring process"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96snab009ae9a6f9/commits.png" alt="Refactor example showing commit history" width="521" height="200.5" caption="146 commits during the refactoring process"}
 
 As you can see this, refactor was 146 commits, I commited every time I updated a
 package or refactored a file.
 
-::CaptionedImage{src="/images/blog/barf/files.png" alt="Statistics showing files refactored" width="521" height="200.5" caption="336 files were changed during the refactoring process"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96snsi07a3531543/files.png" alt="Statistics showing files refactored" width="521" height="200.5" caption="336 files were changed during the refactoring process"}
 
 I changed 336 files. Some had minor changes, other major changes. Some of it was
 a part of this new vite setup
 
-::CaptionedImage{src="/images/blog/barf/numbers.png" alt="Statistics showing number of lines changed" width="521" height="200.5" caption="Significant reduction in lines of code after refactoring"}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96so6f7cc4b2da19/numbers.png" alt="Statistics showing number of lines changed" width="521" height="200.5" caption="Significant reduction in lines of code after refactoring"}
 
 As you can see, I managed to remove a lot of lines of code.
 

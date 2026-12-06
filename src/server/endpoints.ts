@@ -1,4 +1,4 @@
-import { deepDives, posts, work } from "@/.velite";
+import { deepDives, posts, work } from "@/src/content/data";
 import {
   agentSkills,
   apiCatalog,

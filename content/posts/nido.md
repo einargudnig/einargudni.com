@@ -1,9 +1,3 @@
----
-title: "nido"
-slug: nido
-date: "2026-05-10"
----
-
 You and your partner are expecting a baby. You get so many gifts, surprises
 and/or hand overs from your friends and family.
 

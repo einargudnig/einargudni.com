@@ -1,10 +1,3 @@
----
-title: "the day an agent quit every app on my mac with one word"
-slug: pkill-cat
-date: "2026-10-15"
-draft: false
----
-
 I was watching a coding agent work on a redesign for [Eggó](https://eggo.is).
 It had split the job into four subagents, each building a different design
 direction as a standalone HTML page and screenshotting it with Playwright. A

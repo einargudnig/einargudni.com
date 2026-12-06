@@ -211,10 +211,9 @@ const STATIC_PAGES = [
 
 await mkdir(outDir, { recursive: true });
 
-// Velite has already parsed and validated the frontmatter by this point, so
-// this reads its output rather than re-parsing the MDX.
+// scripts/pull-content.ts has already written the collections by this point.
 const readCollection = async (name) =>
-  JSON.parse(await readFile(join(root, ".velite", `${name}.json`), "utf8"));
+  JSON.parse(await readFile(join(root, "content", "data", `${name}.json`), "utf8"));
 
 const [posts, deepDives, work] = await Promise.all([
   readCollection("posts"),

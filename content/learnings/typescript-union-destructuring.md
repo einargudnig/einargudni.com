@@ -1,10 +1,3 @@
----
-title: "Union destructuring"
-date: 2025-11-04
-topic: typescript
-tags: [typescript, union]
----
-
 ### Destructuring Union in TypeScript
 
 It can be hard to work with union in TypeScript.

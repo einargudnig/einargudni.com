@@ -3,31 +3,31 @@
 My personal site — [einargudni.com](https://einargudni.com).
 
 Bun 1.4 + Vite 8 + [TanStack Start](https://tanstack.com/start) (Router and
-Query) on React 19, deployed to Cloudflare Workers. Content is Markdown and MDX
-processed by [Velite](https://velite.js.org); styling is Tailwind v4 with Radix
+Query) on React 19, deployed to Cloudflare Workers. Content lives in
+[Efni](https://cms.einargudni.com) and is pulled into `content/` at build time; styling is Tailwind v4 with Radix
 primitives.
 
 ## Getting started
 
 ```bash
 bun install
-bun run dev      # velite --watch alongside vite, on http://localhost:5173
+bun run dev      # vite, on http://localhost:5173
 ```
 
-| Script            | What it does                                              |
-| ----------------- | --------------------------------------------------------- |
-| `bun run dev`     | Dev server, with velite watching `content/`               |
-| `bun run build`   | velite → OG images → `vite build` (prerenders every page) |
-| `bun run preview` | Serve the built worker locally                            |
-| `bun run deploy`  | Build, then `wrangler deploy`                             |
-| `bun run check`   | oxlint + `tsc --noEmit`                                   |
-| `bun run format`  | oxfmt                                                     |
+| Script            | What it does                                         |
+| ----------------- | ---------------------------------------------------- |
+| `bun run dev`     | Dev server                                           |
+| `bun run build`   | pull content → OG images → `vite build` (prerenders) |
+| `bun run preview` | Serve the built worker locally                       |
+| `bun run deploy`  | Build, then `wrangler deploy`                        |
+| `bun run check`   | oxlint + `tsc --noEmit`                              |
+| `bun run format`  | oxfmt                                                |
 
 ## How it fits together
 
-**Content.** Each directory under `content/` is a collection, validated by
-`velite.config.ts` into typed data under `.velite/` and importable as
-`@/.velite`:
+**Content.** Each directory under `content/` is a collection, pulled from Efni by
+`scripts/pull-content.ts` into `content/data/*.json` (typed in `src/content/data.ts`)
+plus one markdown body per entry:
 
 | Directory             | Rendered at                      |
 | --------------------- | -------------------------------- |
@@ -38,13 +38,11 @@ bun run dev      # velite --watch alongside vite, on http://localhost:5173
 | `content/links/`      | `/notes`                         |
 | `content/quotes/`     | `/quotes`                        |
 
-Velite runs at build time, so `.velite/` has to
-exist before `vite build` — both `dev` and `build` invoke it.
+`bun run build` pulls first when the `EFNI_*` keys are set; otherwise the committed
+files are used.
 
 MDX compiles to real ES modules via `@mdx-js/rollup`, and `components/mdx-content.tsx`
-resolves each one from an `import.meta.glob` map keyed by velite's `path`.
-Velite's own `s.mdx()` is deliberately unused: it emits a JS string that has to
-be `eval`'d, and workerd forbids code generation from strings.
+resolves each one from an `import.meta.glob` map keyed by each entry's `path`.
 
 **Routing.** File-based under `src/routes/`, with the route tree generated into
 `src/routeTree.gen.ts` (gitignored). `src/routes/__root.tsx` holds the document

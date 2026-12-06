@@ -24,7 +24,7 @@ export class ContentNotFound extends Schema.TaggedError<ContentNotFound>()("Cont
 }) {}
 
 export class GetContent extends Query.Service<GetContent>()("content/GetContent", {
-  // velite's `path`, such as "posts/tmux".
+  // The entry's `path`, such as "posts/tmux".
   args: { path: Schema.String },
   success: Content,
   error: ContentNotFound,

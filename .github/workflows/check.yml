@@ -19,7 +19,7 @@ jobs:
       - run: bun run build
       # Generates the gitignored worker-configuration.d.ts (cloudflare:workers).
       - run: bun run cf-typegen
-      # oxlint + oxfmt --check + velite + tsc
+      # oxlint + oxfmt --check + tsc
       - run: bun run check
       # Story tests, plus a server render and hydration of every prerendered page.
       - run: bun run test

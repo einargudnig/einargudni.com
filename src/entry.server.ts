@@ -1,6 +1,6 @@
 import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
 import { document } from "virtual:@effect/ui/document";
-import { deepDives, posts, work } from "@/.velite";
+import { deepDives, posts, work } from "@/src/content/data";
 import { App } from "./App.ts";
 import { AppRoute } from "./routes.ts";
 import { STATIC_PATHS } from "./static-paths.ts";
@@ -18,5 +18,7 @@ export const prerender = [
   ...work
     .filter(({ draft }) => !draft)
     .map(({ slug }) => AppRoute.print(AppRoute.UseCase({ params: { slug } }))),
+  // The preview shell the Worker serves for every /preview/:type/:ref (see src/worker.ts).
+  "/preview/_/_",
   "/404",
 ];

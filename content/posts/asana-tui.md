@@ -1,11 +1,3 @@
----
-title: An Asana TUI that starts the agent for you
-slug: asana-tui
-date: 2026-11-21
-description: My tasks live in Asana and my work happens in a terminal. One keypress now gets a task from one to the other.
-draft: false
----
-
 ## The gap
 
 My tasks live in Asana. The work happens in a terminal, mostly next to Claude
@@ -28,7 +20,7 @@ It's a Rust app built on [ratatui](https://ratatui.rs). It reads tasks through
 the macOS Keychain, so it starts fine from a key binding in a shell that never
 sourced my exports.
 
-::CaptionedImage{src="/images/blog/asana-tui/today.webp" alt="asana-tui's Today tab: tasks in progress, up next and done, with a session dot on the selected task" width="769" height="548" caption="The Today tab, with example tasks standing in for my real ones. The dot means a session is already open."}
+::CaptionedImage{src="https://cms.einargudni.com/media/prj_0mx8zbdoxe4cbae4fc6/med_0mx96sly47ffdd242fa/today.webp" alt="asana-tui's Today tab: tasks in progress, up next and done, with a session dot on the selected task" width="769" height="548" caption="The Today tab, with example tasks standing in for my real ones. The dot means a session is already open."}
 
 The tabs are numbered, so switching is one key:
 

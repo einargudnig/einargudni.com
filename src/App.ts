@@ -7,6 +7,7 @@ import { Masthead } from "./components/Masthead.ts";
 import { WebMCP } from "./components/WebMCP.ts";
 import { AboutPage } from "./pages/about/AboutPage.ts";
 import { BlogPage } from "./pages/blog/BlogPage.ts";
+import { PreviewPage } from "./pages/preview/PreviewPage.ts";
 import { PostPage } from "./pages/blog/PostPage.ts";
 import { ChroncalPrivacyPage } from "./pages/chroncal/privacy/ChroncalPrivacyPage.ts";
 import { ChroncalTermsPage } from "./pages/chroncal/terms/ChroncalTermsPage.ts";
@@ -166,6 +167,11 @@ const page = <M>(h: Html.H<M>, route: AppRoute) => {
     UseCase: ({ params }) => UseCasePage(h, { key, props: { slug: params.slug } }),
     Uses: () => UsesPage(h, { key, props: { folder: null } }),
     UsesFolder: ({ params }) => UsesPage(h, { key, props: { folder: params.folder } }),
+    Preview: ({ params, search }) =>
+      PreviewPage(h, {
+        key,
+        props: { type: params.type, reference: params.reference, token: search.token ?? "" },
+      }),
     NotFound: () => NotFoundPage(h, { key }),
   });
 };

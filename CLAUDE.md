@@ -16,10 +16,10 @@ nothing about it is in training data.
 ## Development Commands
 
 ```bash
-# Dev server (velite --watch alongside vite)
+# Dev server
 bun run dev
 
-# Build: velite -> OG images -> vite build (client, server, prerender)
+# Build: pull content -> OG images -> vite build (client, server, prerender)
 bun run build
 
 # Serve the built site through the real Worker (wrangler dev)
@@ -53,13 +53,21 @@ types infer too widely and mounting fails to typecheck.
 
 ### Content
 
-1. **Collections** (`velite.config.ts`): `posts`, `learnings`, `deepDives`,
-   `work`, `links`, `quotes`. Only `.md` files are read.
-2. **Metadata**: Velite writes typed output to `.velite/`. The client never
-   imports it directly: `virtual:content` (a plugin in `vite.config.ts`)
-   serves the same collections without `body`, so raw bodies stay out of the
-   bundle. Server-only code (`src/entry.server.ts`, `src/server/`) may import
-   `@/.velite`.
+0. **Source of truth**: Efni (https://cms.einargudni.com, project `einargudni`) owns the
+   content. `scripts/pull-content.ts` writes what the build reads: `content/data/<collection>.json`
+   (entries with derived `excerpt`, `permalink`, `path` and reading time) and
+   `content/<dir>/<slug>.md` (body only). `bun run build` runs it first when `EFNI_URL`,
+   `EFNI_DELIVERY_KEY` and `EFNI_MANAGEMENT_KEY` are set (put them in `.env.local`);
+   without them the committed files are used, which is how CI builds.
+   `bun run content:pull` runs it on its own and fails if unconfigured. Edit content in
+   Efni, then pull and commit; an edit made only in `content/` is overwritten by the next pull.
+1. **Collections**: `posts`, `learnings`, `deepDives`, `work`, `links`, `quotes`,
+   decoded with Effect Schemas in `src/content/data.ts` (an entry that doesn't fit fails
+   the build). Drafts are kept with `draft: true`.
+2. **Metadata**: The client never imports `data.ts`: `virtual:content` (a plugin in
+   `vite.config.ts`) serves the same collections without `body`, so raw bodies stay out
+   of the bundle. Server-only code (`src/entry.server.ts`, `src/server/`) may import
+   `@/src/content/data`.
 3. **Bodies**: the `content` plugin in `vite.config.ts` turns each
    `content/**/*.md` into a module exporting `{ document, code }`: the parsed
    Markdown document and Shiki tokens for each code block, highlighted at
@@ -132,7 +140,7 @@ Required frontmatter:
 - **oxlint** for linting and **oxfmt** for formatting (from the oxc project)
 - `bun run check` fails on lint warnings and unformatted files; CI
   (`.github/workflows/check.yml`) runs `build` then `check` on every push and PR
-- Generated files (`convex/_generated`, `.velite`) are excluded from
+- Generated files (`convex/_generated`, `content/data`) are excluded from
   formatting; don't hand-format them
 - **TypeScript** strict, with `exactOptionalPropertyTypes`
 - Path alias `@/*` maps to project root; `#components/*`, `#content/*` and
@@ -156,7 +164,7 @@ Required frontmatter:
 - OG images are generated at build time by `scripts/generate-og.mjs`
   (satori + resvg) into `public/og/`. They cannot be generated at request time
   because `@resvg/resvg-js` is a native addon that will not load in workerd.
-- Velite runs at build time, so `.velite/` must be generated before deployment
+- `scripts/pull-content.ts` runs at build time; the committed `content/data` is used when Efni isn't configured
 
 ### Domains
 

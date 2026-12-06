@@ -4,7 +4,7 @@
 // There is no filesystem on Workers, so llms.txt is inlined at build time
 // rather than read from public/ at request time as it was under Next.
 import { createHash } from "node:crypto";
-import { deepDives, posts, work } from "@/.velite";
+import { deepDives, posts, work } from "@/src/content/data";
 import llmsIntro from "../content/llms.txt?raw";
 
 export const SITE_URL = "https://einargudni.com";
@@ -15,7 +15,7 @@ type IndexLine = { title: string; permalink: string; note?: string | undefined }
 
 // Links point at the .md form so an agent can follow them without knowing
 // about Accept negotiation; that is the convention llms.txt readers expect.
-const indexSection = (heading: string, lines: IndexLine[]) =>
+const indexSection = (heading: string, lines: ReadonlyArray<IndexLine>) =>
   [
     `## ${heading}`,
     "",
@@ -25,7 +25,8 @@ const indexSection = (heading: string, lines: IndexLine[]) =>
     ),
   ].join("\n");
 
-const published = <T extends { draft: boolean }>(entries: T[]) => entries.filter((e) => !e.draft);
+const published = <T extends { draft: boolean }>(entries: ReadonlyArray<T>) =>
+  entries.filter((e) => !e.draft);
 
 // The hand-written intro carries the guidance; the index is generated so a new
 // entry can never be missing from it.

@@ -1,12 +1,3 @@
----
-title: "Using Blog Components"
-publishedAt: "1992-03-24"
-summary: "A comprehensive guide to using the custom MDX components in your blog posts"
-date: "1992-03-24"
-slug: "blog-components"
-draft: true
----
-
 # Using Blog Components
 
 This post demonstrates how to use the custom MDX components to create rich, interactive blog posts.

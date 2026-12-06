@@ -1,10 +1,3 @@
----
-title: "in JavaScript operator"
-date: 2025-10-26
-topic: JavaScript
-tags: [javascript]
----
-
 ### `in` JavaScript operator
 
 The `in` operator in JavaScript return `true` if the specified property is
