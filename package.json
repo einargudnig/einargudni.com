@@ -14,7 +14,7 @@
     "content:pull": "bun scripts/pull-content.ts --require",
     "preview": "wrangler dev",
     "bump-effect-ui": "bun scripts/bump-effect-ui.ts",
-    "deploy": "bun run build && alchemy deploy --stage prod --adopt --no-input",
+    "deploy": "bun run build && alchemy deploy --stage prod --adopt --yes --no-input",
     "og": "bun scripts/generate-og.mjs",
     "snapshot": "bun scripts/refresh-life-os.ts",
     "lint": "oxlint --deny-warnings",
