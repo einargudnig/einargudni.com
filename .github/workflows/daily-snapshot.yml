@@ -51,7 +51,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: bun run deploy
+          EFNI_URL: ${{ vars.EFNI_URL }}
+          EFNI_DELIVERY_KEY: ${{ secrets.EFNI_DELIVERY_KEY }}
+          EFNI_MANAGEMENT_KEY: ${{ secrets.EFNI_MANAGEMENT_KEY }}
+          EFNI_WEBHOOK_SECRET: ${{ secrets.EFNI_WEBHOOK_SECRET }}
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+        run: |
+          # The Worker's own secrets, which alchemy.run.ts reads from .env.prod.
+          printf 'EFNI_WEBHOOK_SECRET=%s\nDISPATCH_TOKEN=%s\n' "$EFNI_WEBHOOK_SECRET" "$DISPATCH_TOKEN" > .env.prod
+          bun run deploy
 
       - if: steps.refresh.outputs.changed == 'true'
         name: Commit the snapshot
