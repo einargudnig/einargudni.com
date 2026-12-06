@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Box, Text, useInput } from "ink";
 import TextInput from "ink-text-input";
-import { writeQuote } from "../utils/writeQuote.js";
+import { addQuote } from "../utils/efni.js";
 
 interface AddQuoteProps {
   onBack: () => void;
@@ -14,24 +14,22 @@ export function AddQuote({ onBack }: AddQuoteProps) {
   const [text, setText] = useState("");
   const [author, setAuthor] = useState("");
   const [source, setSource] = useState("");
-  const [savedPath, setSavedPath] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
 
   useInput((input, key) => {
     if (key.escape) {
       onBack();
     }
     if (field === "confirm" && input.toLowerCase() === "y") {
-      const path = writeQuote({
-        text,
-        author,
-        source: source || undefined,
-      });
-      setSavedPath(path);
+      addQuote({ text, author, ...(source ? { source } : {}) }).then(setSaved, (error: unknown) =>
+        setFailure(error instanceof Error ? error.message : String(error)),
+      );
     }
     if (field === "confirm" && input.toLowerCase() === "n") {
       onBack();
     }
-    if (savedPath && key.return) {
+    if ((saved || failure) && key.return) {
       onBack();
     }
   });
@@ -46,11 +44,14 @@ export function AddQuote({ onBack }: AddQuoteProps) {
     }
   };
 
-  if (savedPath) {
+  if (saved || failure) {
     return (
       <Box flexDirection="column" padding={1}>
-        <Text color="green">Quote saved successfully!</Text>
-        <Text color="gray">{savedPath}</Text>
+        {failure ? (
+          <Text color="red">Not saved: {failure}</Text>
+        ) : (
+          <Text color="green">Published to Efni as {saved}. It goes live on the next site build.</Text>
+        )}
         <Text color="gray" dimColor>
           Press Enter to continue...
         </Text>
