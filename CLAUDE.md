@@ -148,7 +148,7 @@ Required frontmatter:
 
 ## Deployment Notes
 
-- Deployed to Cloudflare Workers (`wrangler.jsonc`, `bun run deploy`)
+- Deployed to Cloudflare Workers with Alchemy (`alchemy.run.ts`, `bun run deploy`). `wrangler.jsonc` stays for `cf-typegen` and the PR preview versions. `.github/workflows/deploy.yml` redeploys on a push to master and when Efni publishes (its webhook reaches `src/server/efni-hook.ts`, which dispatches `efni-content`). The Worker's secrets (`EFNI_WEBHOOK_SECRET`, `DISPATCH_TOKEN`) live in `.env.prod`; CI builds that file from Actions secrets. CI reaches Efni through its workers.dev URL (`vars.EFNI_URL`), because the zone's bot check challenges datacenter IPs.
 - `.github/workflows/daily-snapshot.yml` deploys once a day after refreshing the life-os
   snapshot (08:30 UTC, after Whoop publishes the night's recovery). `bun run deploy` by hand
   still works and is what you use for a content change.

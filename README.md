@@ -19,7 +19,7 @@ bun run dev      # vite, on http://localhost:5173
 | `bun run dev`     | Dev server                                           |
 | `bun run build`   | pull content → OG images → `vite build` (prerenders) |
 | `bun run preview` | Serve the built worker locally                       |
-| `bun run deploy`  | Build, then `wrangler deploy`                        |
+| `bun run deploy`  | Build, then `alchemy deploy --stage prod`            |
 | `bun run check`   | oxlint + `tsc --noEmit`                              |
 | `bun run format`  | oxfmt                                                |
 
