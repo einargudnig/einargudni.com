@@ -1,0 +1,140 @@
+[
+  {
+    "title": "baby",
+    "description": "A countdown and tracker for the newest member of the family.",
+    "url": "/baby",
+    "tags": [
+      "convex"
+    ],
+    "order": 110
+  },
+  {
+    "title": "dotfiles",
+    "description": "My personal development environment. Neovim, tmux, zsh, and macOS configuration managed with care.",
+    "url": "https://github.com/einargudnig/dotfiles",
+    "tags": [
+      "Neovim",
+      "Zsh",
+      "macOS"
+    ],
+    "order": 80
+  },
+  {
+    "title": "eggo",
+    "description": "The Icelandic landing site for Eggo, a small software and tech consultancy, with a working contact form.",
+    "url": "https://www.eggo.is",
+    "tags": [
+      "Astro",
+      "Cloudflare"
+    ],
+    "order": 30
+  },
+  {
+    "title": "einargudni.com",
+    "description": "This site. Built with Effect UI, Markdown content from Efni, and Tailwind v4. Deployed on Cloudflare Workers.",
+    "url": "https://github.com/einargudnig/einargudni.com",
+    "tags": [
+      "Effect UI",
+      "Markdown",
+      "Tailwind"
+    ],
+    "order": 90
+  },
+  {
+    "title": "jstop",
+    "description": "A macOS menu bar app that monitors node processes. Like htop, but for your Node.js toolkit.",
+    "url": "https://github.com/einargudnig/jstop",
+    "tags": [
+      "Swift",
+      "macOS"
+    ],
+    "order": 60
+  },
+  {
+    "title": "les",
+    "description": "A native macOS RSS and read-it-later app: OPML import, bookmarks, Readability article text and full-text search.",
+    "url": "https://github.com/einargudnig/les",
+    "tags": [
+      "Swift",
+      "AppKit",
+      "SQLite"
+    ],
+    "order": 50
+  },
+  {
+    "title": "nido",
+    "description": "A private little app for remembering who gave you what when a baby arrives — so the kindness gets thanked and the loans get returned.",
+    "url": "https://nido.einargudni.com",
+    "tags": [
+      "Family",
+      "Privacy-first"
+    ],
+    "order": 130
+  },
+  {
+    "title": "pdl",
+    "description": "Tracks a weekly padel group's matches, standings and streaks. Mobile-first, on Cloudflare Workers and D1.",
+    "url": "https://pdl.einargudni.workers.dev",
+    "tags": [
+      "React",
+      "Hono",
+      "D1"
+    ],
+    "order": 20
+  },
+  {
+    "title": "posture",
+    "description": "A macOS app that reads your AirPods' motion sensors and tells you when you've been slouching, from a live strip beside the notch.",
+    "url": "https://posture.einargudni.com",
+    "tags": [
+      "Swift",
+      "macOS",
+      "AirPods"
+    ],
+    "order": 10
+  },
+  {
+    "title": "sól og bjór",
+    "description": "Ranks Reykjavík bars by the cheapest beer and the most sun right now. Mobile-first, with a sun-aware shade map.",
+    "url": "https://sologbjor.einargudni.com",
+    "tags": [
+      "React",
+      "Cloudflare",
+      "Bun"
+    ],
+    "order": 120
+  },
+  {
+    "title": "team tally",
+    "description": "An offline, no-account mobile app for tracking player fines in team sports, with a waitlist landing page.",
+    "url": "https://team-tally-psi.vercel.app",
+    "tags": [
+      "Expo",
+      "SQLite",
+      "Astro"
+    ],
+    "order": 40
+  },
+  {
+    "title": "todo-system",
+    "description": "A CLI-powered task management system with Taskwarrior, syncing to Things 3 and Asana.",
+    "url": "https://github.com/einargudnig/todo-system",
+    "tags": [
+      "CLI",
+      "Taskwarrior",
+      "Productivity"
+    ],
+    "order": 100
+  },
+  {
+    "title": "ts-mini",
+    "description": "Interactive visualization of the TypeScript compiler pipeline. Explore how code gets scanned, parsed, and emitted.",
+    "url": "/ts-mini",
+    "tags": [
+      "TypeScript",
+      "React",
+      "Shiki"
+    ],
+    "order": 70
+  }
+]

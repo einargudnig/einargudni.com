@@ -1,7 +1,7 @@
 import { Html, HtmlHead } from "@effect/ui/html";
 import { Schema } from "effect";
 import { ArrowRight, ArrowUpRight } from "lucide";
-import { deepDives, posts } from "virtual:content";
+import { deepDives, home as homeEntries, posts, projects as projectEntries } from "virtual:content";
 import { formatShortDate } from "@/lib/utils";
 import { whoopSnapshot } from "@/lib/whoop";
 import { orderWork, publishedWork } from "@/lib/work";
@@ -17,106 +17,8 @@ import { AppRoute } from "../routes.ts";
 const CONTACT = `${AppRoute.print(AppRoute.Home())}#contact`;
 const USE_CASES = AppRoute.print(AppRoute.UseCases());
 
-const projects: ReadonlyArray<{
-  readonly title: string;
-  readonly description: string;
-  readonly href: string;
-  readonly tags: ReadonlyArray<string>;
-  readonly external?: false;
-}> = [
-  {
-    title: "posture",
-    description:
-      "A macOS app that reads your AirPods' motion sensors and tells you when you've been slouching, from a live strip beside the notch.",
-    href: "https://posture.einargudni.com",
-    tags: ["Swift", "macOS", "AirPods"],
-  },
-  {
-    title: "pdl",
-    description:
-      "Tracks a weekly padel group's matches, standings and streaks. Mobile-first, on Cloudflare Workers and D1.",
-    href: "https://pdl.einargudni.workers.dev",
-    tags: ["React", "Hono", "D1"],
-  },
-  {
-    title: "eggo",
-    description:
-      "The Icelandic landing site for Eggo, a small software and tech consultancy, with a working contact form.",
-    href: "https://www.eggo.is",
-    tags: ["Astro", "Cloudflare"],
-  },
-  {
-    title: "team tally",
-    description:
-      "An offline, no-account mobile app for tracking player fines in team sports, with a waitlist landing page.",
-    href: "https://team-tally-psi.vercel.app",
-    tags: ["Expo", "SQLite", "Astro"],
-  },
-  {
-    title: "les",
-    description:
-      "A native macOS RSS and read-it-later app: OPML import, bookmarks, Readability article text and full-text search.",
-    href: "https://github.com/einargudnig/les",
-    tags: ["Swift", "AppKit", "SQLite"],
-  },
-  {
-    title: "jstop",
-    description:
-      "A macOS menu bar app that monitors node processes. Like htop, but for your Node.js toolkit.",
-    href: "https://github.com/einargudnig/jstop",
-    tags: ["Swift", "macOS"],
-  },
-  {
-    title: "ts-mini",
-    description:
-      "Interactive visualization of the TypeScript compiler pipeline. Explore how code gets scanned, parsed, and emitted.",
-    href: AppRoute.print(AppRoute.TsMini()),
-    tags: ["TypeScript", "React", "Shiki"],
-    external: false,
-  },
-  {
-    title: "dotfiles",
-    description:
-      "My personal development environment. Neovim, tmux, zsh, and macOS configuration managed with care.",
-    href: "https://github.com/einargudnig/dotfiles",
-    tags: ["Neovim", "Zsh", "macOS"],
-  },
-  {
-    title: "einargudni.com",
-    description:
-      "This site. Built with Effect UI, Velite for Markdown content, and Tailwind v4. Deployed on Cloudflare Workers.",
-    href: "https://github.com/einargudnig/einargudni.com",
-    tags: ["Effect UI", "Markdown", "Tailwind"],
-  },
-  {
-    title: "todo-system",
-    description:
-      "A CLI-powered task management system with Taskwarrior, syncing to Things 3 and Asana.",
-    href: "https://github.com/einargudnig/todo-system",
-    tags: ["CLI", "Taskwarrior", "Productivity"],
-  },
-  {
-    title: "baby",
-    description: "A countdown and tracker for the newest member of the family.",
-    href: AppRoute.print(AppRoute.Baby()),
-    tags: ["convex"],
-    external: false,
-  },
-  {
-    title: "sól og bjór",
-    description:
-      "Ranks Reykjavík bars by the cheapest beer and the most sun right now. Mobile-first, with a sun-aware shade map.",
-    href: "https://sologbjor.einargudni.com",
-    tags: ["React", "Cloudflare", "Bun"],
-  },
-  {
-    title: "nido",
-    description:
-      "A private little app for remembering who gave you what when a baby arrives — so the kindness gets thanked and the loans get returned.",
-    href: "https://nido.einargudni.com",
-    tags: ["Family", "Privacy-first"],
-  },
-];
+const projects = [...projectEntries].sort((a, b) => a.order - b.order);
+const [home] = homeEntries;
 
 const work = [
   {
@@ -172,9 +74,6 @@ const rowLink =
   "group grid gap-x-6 gap-y-0.5 border-t border-border py-3 first:border-t-0 sm:grid-cols-[7rem_1fr_auto]";
 const rowTitle = "underline-offset-4 decoration-1 group-hover:text-brand group-hover:underline";
 
-const DESCRIPTION =
-  "Einar Gudni builds solutions that fit your systems: products, integrations and AI agents. Use cases, writing and projects.";
-
 const Hero = <M>(h: Html.H<M>) =>
   h.section
     .class("space-y-8")
@@ -183,7 +82,7 @@ const Hero = <M>(h: Html.H<M>) =>
         .class(
           "max-w-[18ch] text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] text-balance md:text-7xl",
         )
-        .children("I build solutions that fit your systems."),
+        .children(home.heading),
       h.div
         .class("grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-10")
         .children(
@@ -192,14 +91,12 @@ const Hero = <M>(h: Html.H<M>) =>
               "max-w-[54ch] space-y-3 text-lg leading-relaxed text-muted-foreground text-pretty",
             )
             .children(
-              h.p.children(
-                "Product features, internal tools, integrations and, lately, AI agents, with the evals and guardrails that make them safe to ship. Software developer at Maul and independent contractor.",
-              ),
+              h.p.children(home.intro),
               h.p
                 .class("text-base")
                 .children(
-                  h.span.class("font-medium text-foreground").children("Builder."),
-                  " Curious, tinkerer, late bloomer & nerd.",
+                  h.span.class("font-medium text-foreground").children(home.taglineLead),
+                  ` ${home.tagline}`,
                 ),
             ),
           h.div
@@ -233,9 +130,9 @@ const SelectedWork = <M>(h: Html.H<M>) =>
         ".",
       );
 
-const Project = <M>(h: Html.H<M>, project: (typeof projects)[number]) => {
-  const external = project.external !== false;
-  const link = h.a.attr("href", project.href);
+const Project = <M>(h: Html.H<M>, project: (typeof projectEntries)[number]) => {
+  const external = !project.url.startsWith("/");
+  const link = h.a.attr("href", project.url);
   return h.li
     .key(project.title)
     .children(
@@ -341,9 +238,9 @@ export const HomePage = Html.component({
   // No page title: the root's own "Einar Gudni" is the home page's, and a
   // title set here would go through the root's " — Einar Gudni" template.
   head: () => [
-    HtmlHead.meta({ name: "description", content: DESCRIPTION }),
+    HtmlHead.meta({ name: "description", content: home.description }),
     HtmlHead.meta({ property: "og:title", content: "Einar Gudni" }),
-    HtmlHead.meta({ property: "og:description", content: DESCRIPTION }),
+    HtmlHead.meta({ property: "og:description", content: home.description }),
     HtmlHead.meta({ property: "og:image", content: "/og/home.png" }),
     HtmlHead.meta({ name: "twitter:card", content: "summary_large_image" }),
     HtmlHead.meta({ name: "twitter:image", content: "/og/home.png" }),

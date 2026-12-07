@@ -3,9 +3,11 @@
 // Pages read `virtual:content` instead, which is the same data without bodies.
 import { Schema } from "effect";
 import deepDivesJson from "../../content/data/deepDives.json";
+import homeJson from "../../content/data/home.json";
 import learningsJson from "../../content/data/learnings.json";
 import linksJson from "../../content/data/links.json";
 import postsJson from "../../content/data/posts.json";
+import projectsJson from "../../content/data/projects.json";
 import quotesJson from "../../content/data/quotes.json";
 import workJson from "../../content/data/work.json";
 
@@ -90,6 +92,26 @@ const Quote = Schema.Struct({
   metadata: Metadata,
 });
 
+/** The home page's words; the layout stays in HomePage. */
+const Home = Schema.Struct({
+  heading: Schema.String,
+  intro: Schema.String,
+  taglineLead: Schema.String,
+  tagline: Schema.String,
+  description: Schema.String,
+});
+
+const Project = Schema.Struct({
+  title: Schema.String,
+  description: Schema.String,
+  /** A path on this site, or an https address that opens in a new tab. */
+  url: Schema.String,
+  tags: Tags,
+  order: Schema.Number,
+});
+
+export type Home = typeof Home.Type;
+export type Project = typeof Project.Type;
 export type Post = typeof Post.Type;
 export type DeepDive = typeof DeepDive.Type;
 export type Work = typeof Work.Type;
@@ -107,3 +129,6 @@ export const work = decode(Work, workJson);
 export const learnings = decode(Learning, learningsJson);
 export const links = decode(Link, linksJson);
 export const quotes = decode(Quote, quotesJson);
+export const projects = decode(Project, projectsJson);
+// Without it there is no home page to build, so the deploy fails and the live one stays.
+export const home = Schema.decodeUnknownSync(Schema.NonEmptyArray(Home))(homeJson);

@@ -113,7 +113,16 @@ const inlineEditionScript: Plugin = {
 // Pages read the collections through `virtual:content`, which leaves out
 // each entry's raw `body`. Importing `@/src/content/data` from a page would
 // ship every post's source to every visitor.
-const COLLECTIONS = ["posts", "deepDives", "work", "learnings", "links", "quotes"];
+const COLLECTIONS = [
+  "posts",
+  "deepDives",
+  "work",
+  "learnings",
+  "links",
+  "quotes",
+  "projects",
+  "home",
+];
 const contentIndex: Plugin = {
   name: "content-index",
   resolveId: (id) => (id === "virtual:content" ? "\0virtual:content" : undefined),

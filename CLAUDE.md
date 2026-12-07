@@ -61,7 +61,7 @@ types infer too widely and mounting fails to typecheck.
    without them the committed files are used, which is how CI builds.
    `bun run content:pull` runs it on its own and fails if unconfigured. Edit content in
    Efni, then pull and commit; an edit made only in `content/` is overwritten by the next pull.
-1. **Collections**: `posts`, `learnings`, `deepDives`, `work`, `links`, `quotes`,
+1. **Collections**: `posts`, `learnings`, `deepDives`, `work`, `links`, `quotes`, `projects`, `home`,
    decoded with Effect Schemas in `src/content/data.ts` (an entry that doesn't fit fails
    the build). Only published entries are pulled; a draft is seen through Efni's preview.
 2. **Metadata**: The client never imports `data.ts`: `virtual:content` (a plugin in
@@ -100,7 +100,9 @@ set -a; . ./.env.efni; set +a; efni context   # same shell call as every efni co
 
 Types: `post` (`/blog/<slug>`), `deepDive` (long technical piece, `/deep-dive/<slug>`),
 `work` (case study, `/use-cases/<slug>`), `learning` (short note, `/notes`), `link`
-(`/notes`), `quote` (`/quotes`). No locales: write in English, first person, plain and
+(`/notes`), `quote` (`/quotes`), `project` (the home page's "Things I've built"; `order`
+sorts it, in steps of 10; `url` is a path on this site or an https address), `home` (one
+entry, slug `home`: the hero's words and the home meta description). No locales: write in English, first person, plain and
 concrete, like recent posts (`efni entries list --type post`).
 
 - Dates are `YYYY-MM-DD`.

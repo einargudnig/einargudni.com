@@ -44,6 +44,8 @@ interface Collection {
   readonly hasExcerpt: boolean;
   /** Its entries carry a `draft` flag, which is always false for what is pulled. */
   readonly hasDraft: boolean;
+  /** Fields only: no markdown file, path or reading time. */
+  readonly dataOnly?: boolean;
 }
 
 const collections: readonly Collection[] = [
@@ -84,6 +86,7 @@ const collections: readonly Collection[] = [
   },
   {
     type: "link",
+    dataOnly: true,
     name: "links",
     dir: "links",
     inlineBody: false,
@@ -97,6 +100,24 @@ const collections: readonly Collection[] = [
     inlineBody: false,
     hasExcerpt: false,
     hasDraft: false,
+  },
+  {
+    type: "project",
+    name: "projects",
+    dir: "projects",
+    inlineBody: false,
+    hasExcerpt: false,
+    hasDraft: false,
+    dataOnly: true,
+  },
+  {
+    type: "home",
+    name: "home",
+    dir: "home",
+    inlineBody: false,
+    hasExcerpt: false,
+    hasDraft: false,
+    dataOnly: true,
   },
 ];
 
@@ -170,11 +191,11 @@ const entryJson = (collection: Collection, { slug, data }: Item) => {
       ? { related: fields["related"] ?? [], featured: fields["featured"] ?? false }
       : {}),
     ...(collection.hasDraft ? { draft: false } : {}),
-    ...(collection.type === "link" ? {} : { path: `${collection.dir}/${slug}` }),
+    ...(collection.dataOnly ? {} : { path: `${collection.dir}/${slug}` }),
     ...(collection.inlineBody ? { body } : {}),
     ...(collection.hasExcerpt ? { excerpt: excerptOf(body) } : {}),
     ...(collection.route ? { permalink: `${collection.route}/${slug}` } : {}),
-    ...(collection.type === "link" ? {} : { metadata: { readingTime: readingTime(body) } }),
+    ...(collection.dataOnly ? {} : { metadata: { readingTime: readingTime(body) } }),
   };
 };
 
@@ -182,24 +203,25 @@ const pull = async (collection: Collection) => {
   const items = (await live(collection.type)).toSorted((a, b) =>
     (a.slug ?? "").localeCompare(b.slug ?? ""),
   );
-  const dir = join("content", collection.dir);
-  await mkdir(dir, { recursive: true });
   await mkdir(join("content", "data"), { recursive: true });
-  const names = new Set(collection.type === "link" ? [] : items.map((item) => `${item.slug}.md`));
+  const bodies = collection.dataOnly ? [] : items;
+  const names = new Set(bodies.map((item) => `${item.slug}.md`));
+  const dir = join("content", collection.dir);
+  if (!collection.dataOnly) await mkdir(dir, { recursive: true });
   const json = items.map((item) => entryJson(collection, item));
   await Promise.all([
     writeFile(
       join("content", "data", `${collection.name}.json`),
       `${JSON.stringify(json, null, 2)}\n`,
     ),
-    ...items.flatMap((item) => {
-      if (collection.type === "link") return [];
+    ...bodies.map((item) => {
       const body = typeof item.data["body"] === "string" ? item.data["body"] : "";
-      return [writeFile(join(dir, `${item.slug}.md`), body ? `${body}\n` : "")];
+      return writeFile(join(dir, `${item.slug}.md`), body ? `${body}\n` : "");
     }),
   ]);
   // The collection is Efni's now: a file it no longer has was deleted or unpublished there.
-  const stale = (await readdir(dir)).filter((file) => file.endsWith(".md") && !names.has(file));
+  const onDisk = collection.dataOnly ? [] : await readdir(dir);
+  const stale = onDisk.filter((file) => file.endsWith(".md") && !names.has(file));
   await Promise.all(stale.map((file) => rm(join(dir, file))));
   console.log(`pull-content: ${collection.dir} ${items.length}`);
 };
