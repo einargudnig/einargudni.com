@@ -22,7 +22,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       EFNI_URL: ${{ vars.EFNI_URL }}
       EFNI_DELIVERY_KEY: ${{ secrets.EFNI_DELIVERY_KEY }}
-      EFNI_MANAGEMENT_KEY: ${{ secrets.EFNI_MANAGEMENT_KEY }}
       EFNI_WEBHOOK_SECRET: ${{ secrets.EFNI_WEBHOOK_SECRET }}
       DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
     steps:

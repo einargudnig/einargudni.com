@@ -1,23 +1,5 @@
 [
   {
-    "title": "CSS Variables In-Depth",
-    "date": "2025-09-25T00:00:00.000Z",
-    "topic": "CSS",
-    "tags": [
-      "css",
-      "theming"
-    ],
-    "slug": "css-variables-in-depth",
-    "draft": true,
-    "path": "deep-dives/css-variables-in-depth",
-    "body": "Covers scoping, fallbacks, cascading behavior, performance, and dynamic themes.\n\n## Cascading and Fallbacks\n\n`var(--token, fallback)` allows safe usage across themes and component scopes.\n\n```css\n:root { --brand: oklch(70% 0.2 260) }\n.card { background: var(--brand, rebeccapurple) }\n```",
-    "excerpt": "Covers scoping, fallbacks, cascading behavior, performance, and dynamic themes. var(--token, fallback) allows safe usage across themes and component scopes.",
-    "permalink": "/deep-dive/css-variables-in-depth",
-    "metadata": {
-      "readingTime": 1
-    }
-  },
-  {
     "title": "Middleware - React router",
     "date": "2025-12-20T00:00:00.000Z",
     "topic": "React",
@@ -34,26 +16,6 @@
     "permalink": "/deep-dive/middleware-rr7",
     "metadata": {
       "readingTime": 3
-    }
-  },
-  {
-    "title": "React Server Components: A Deep Dive",
-    "date": "2025-10-02T00:00:00.000Z",
-    "topic": "React",
-    "tags": [
-      "react",
-      "nextjs",
-      "rsc",
-      "streaming"
-    ],
-    "slug": "react-server-components-deep-dive",
-    "draft": true,
-    "path": "deep-dives/react-server-components-deep-dive",
-    "body": "This explainer covers server and client boundaries, flight protocol basics, and streaming.\n\n## Server/Client Boundaries\n\n- Server Components render on the server and can fetch data directly\n- Client Components run in the browser; use `\"use client\"` and can have state/effects\n\n```tsx\n// app/page.tsx (Server Component)\nimport ClientThing from \"./client-thing\";\n\nexport default async function Page() {\n  const data = await getData();\n  return <ClientThing data={data} />;\n}\n```\n\n## Streaming\n\nRSC enables incremental delivery of UI which reduces TTFB for data-heavy pages.",
-    "excerpt": "This explainer covers server and client boundaries, flight protocol basics, and streaming. - Server Components render on the server and can fetch data directly - Client Components run in the browser; use \"use client\" and can have state/effects RSC enables…",
-    "permalink": "/deep-dive/react-server-components-deep-dive",
-    "metadata": {
-      "readingTime": 1
     }
   }
 ]
