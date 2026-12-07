@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 This is a personal website built with Effect UI (`@effect/ui`, pinned snapshot
-vendored in `vendor/`) and Effect 4 on Bun, built with Vite 8. Velite processes
-frontmatter and metadata; a Vite plugin compiles each content file to a parsed
+vendored in `vendor/`) and Effect 4 on Bun, built with Vite 8. Content comes from
+Efni (see Writing content); a Vite plugin compiles each content file to a parsed
 Markdown document. Every page is prerendered and served by a Cloudflare Worker.
 
 Effect UI ships its own docs in `node_modules/@effect/ui/CLAUDE.md` and
@@ -56,14 +56,14 @@ types infer too widely and mounting fails to typecheck.
 0. **Source of truth**: Efni (https://cms.einargudni.com, project `einargudni`) owns the
    content. `scripts/pull-content.ts` writes what the build reads: `content/data/<collection>.json`
    (entries with derived `excerpt`, `permalink`, `path` and reading time) and
-   `content/<dir>/<slug>.md` (body only). `bun run build` runs it first when `EFNI_URL`,
-   `EFNI_DELIVERY_KEY` and `EFNI_MANAGEMENT_KEY` are set (put them in `.env.local`);
+   `content/<dir>/<slug>.md` (body only). `bun run build` runs it first when `EFNI_URL`
+   and `EFNI_DELIVERY_KEY` are set (put them in `.env.local`);
    without them the committed files are used, which is how CI builds.
    `bun run content:pull` runs it on its own and fails if unconfigured. Edit content in
    Efni, then pull and commit; an edit made only in `content/` is overwritten by the next pull.
 1. **Collections**: `posts`, `learnings`, `deepDives`, `work`, `links`, `quotes`,
    decoded with Effect Schemas in `src/content/data.ts` (an entry that doesn't fit fails
-   the build). Drafts are kept with `draft: true`.
+   the build). Only published entries are pulled; a draft is seen through Efni's preview.
 2. **Metadata**: The client never imports `data.ts`: `virtual:content` (a plugin in
    `vite.config.ts`) serves the same collections without `body`, so raw bodies stay out
    of the bundle. Server-only code (`src/entry.server.ts`, `src/server/`) may import
@@ -82,21 +82,46 @@ types infer too widely and mounting fails to typecheck.
 
 ### Writing content
 
-Content is Markdown with directives, not MDX. The parser rejects raw HTML,
-inline directives, reference links, footnotes and task lists, and frontmatter
-must be flat strings.
+Write, fix and publish through Efni, never by editing `content/` (it is generated).
+Use the `efni` MCP server (`.mcp.json`, OAuth sign-in via `/mcp`) or the CLI:
+
+```bash
+set -a; . ./.env.efni; set +a; efni context   # same shell call as every efni command; never print the key
+```
+
+- Dry-run first (`--dry-run`), preferably with `efni changes`. Fix typos with a
+  `replace` operation; `old` must occur exactly once.
+- `efni pull`/`apply` need `--dir <temp dir>`: their layout clashes with `content/`.
+- Publishing only files a proposal that the owner approves. Say so and give the slug.
+- Drafts are private: only published entries reach the site. The owner previews a draft in
+  the admin's preview pane (posts and deep dives).
+- A published entry with a body the site can't parse fails the deploy, and Efni does not
+  notice. Add `{"op":"publish",…}` to a dry run to check required fields and components.
+
+Types: `post` (`/blog/<slug>`), `deepDive` (long technical piece, `/deep-dive/<slug>`),
+`work` (case study, `/use-cases/<slug>`), `learning` (short note, `/notes`), `link`
+(`/notes`), `quote` (`/quotes`). No locales: write in English, first person, plain and
+concrete, like recent posts (`efni entries list --type post`).
+
+- Dates are `YYYY-MM-DD`.
+- Slugs are short kebab-case (`rex`, `pkill-cat`); a series shares a prefix
+  (`personal-software-ro`). Quotes use `<date>-<author>-<first words>`.
+- `description` on a post is the optional dek under the title; many posts omit it.
+- `work`: `related` holds site paths (`/blog/gigover`) that must exist; `CHECK:` marks
+  an unverified fact and fails the build in a published case study.
+
+Bodies are Markdown with directives, not MDX. The site rejects raw HTML, inline
+directives, reference links, footnotes and task lists, which Efni does not check.
+Escape colons in times (`15\:50`). Allowed components and attributes are in
+`efni context`.
 
 - Leaf island: `::YouTubeEmbed{videoId="…" title="…"}`
 - Container island: `:::Callout{type="info"}` … `:::`. Nest with more colons
   on the outer one (`::::Accordion` around `:::AccordionItem`).
 - Attributes are strings. Structured ones are JSON in single quotes:
   `::Tabs{items='[{"label":"A","content":"…"}]'}`.
-
-Required frontmatter:
-
-- Posts: `title`, `slug`, `date`, `description` (optional, the dek under the title), `draft` (optional)
-- Learnings: `title`, `date`, `topic`, `link` (optional), `tags` (optional)
-- Deep Dives: `title`, `slug`, `date`, `description` (optional), `topic` (optional), `tags` (optional), `draft` (optional)
+- Images: `efni media upload <file>` returns a `/media/…` path; prefix
+  `https://cms.einargudni.com` and use it in `::CaptionedImage{src="…" alt="…"}`.
 
 ### Adding an island
 
