@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "recovery": {
-    "score": 64,
-    "hrv": 56,
-    "rhr": 45
+    "score": 59,
+    "hrv": 55,
+    "rhr": 46
   },
   "sleep": {
     "performance": 69,
-    "hours": 8.18
+    "hours": 5.3
   },
-  "strain": 0.4,
+  "strain": 2.3,
   "trends": {
     "days": 30,
     "avgRecovery": 62,
     "avgSleep": 6.1,
-    "workouts": 16
+    "workouts": 15
   },
   "insight": {
     "afterGood": 70,
