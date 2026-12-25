@@ -9,17 +9,17 @@
     "performance": 65,
     "hours": 5.4
   },
-  "strain": 3.4,
+  "strain": 4,
   "trends": {
     "days": 30,
     "avgRecovery": 61,
-    "avgSleep": 6.1,
+    "avgSleep": 6,
     "workouts": 17
   },
   "insight": {
     "afterGood": 69,
-    "afterShort": 60,
-    "sleepDelta": 9,
+    "afterShort": 59,
+    "sleepDelta": 10,
     "enough": true
   }
 }
