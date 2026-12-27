@@ -33,7 +33,10 @@ export default Alchemy.Stack(
       },
       // www is caught first by a Redirect Rule (301 -> apex); attaching it here just gives the hostname a
       // record and a certificate.
-      domain: { name: "einargudni.com", aliases: ["www.einargudni.com"] },
+      domain: {
+        name: "einargudni.com",
+        aliases: ["www.einargudni.com", "einbeiting.einargudni.com"],
+      },
       workersDev: false,
       observability: { enabled: true },
       env: { EFNI_WEBHOOK_SECRET, DISPATCH_TOKEN },
