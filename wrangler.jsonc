@@ -20,6 +20,7 @@
   "routes": [
     { "pattern": "einargudni.com", "custom_domain": true },
     { "pattern": "www.einargudni.com", "custom_domain": true },
+    { "pattern": "einbeiting.einargudni.com", "custom_domain": true },
   ],
   // Each pull request uploads a version under a pr-<n> preview alias, which
   // .github/workflows/preview.yml compares with the live site. The Worker's
