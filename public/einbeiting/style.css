@@ -270,6 +270,69 @@ h1 {
   text-wrap: balance;
 }
 
+.ideas {
+  background: linear-gradient(var(--paper), #a9d0e4 22rem);
+}
+
+.fog {
+  display: grid;
+  align-items: center;
+}
+
+.fog p {
+  margin-top: 1rem;
+}
+
+.ideas ul {
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+}
+
+.ideas li p {
+  margin-top: 0.35rem;
+}
+
+.suggest {
+  margin-top: 3.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 #6f9fb9;
+}
+
+.suggest h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.suggest p {
+  margin-top: 0.6rem;
+}
+
+.block {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  background: var(--brick);
+  box-shadow: 0 6px 0 var(--brick-dark);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.block:active {
+  transform: translateY(6px);
+  box-shadow: none;
+}
+
+.suggest .address {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
+
 .help {
   background: var(--ink);
   color: var(--paper);
@@ -340,6 +403,25 @@ footer {
 
   .how {
     grid-template-columns: 1fr 22rem;
+  }
+
+  .fog {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ideas ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .suggest {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .block {
+    margin-top: 0;
   }
 
   .places div {
