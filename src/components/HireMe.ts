@@ -1,9 +1,6 @@
 import type { Html } from "@effect/ui/html";
 
-const EGGO_URL = "https://www.eggo.is";
-
-const eggoLink = <M>(h: Html.H<M>) =>
-  h.a.attr("href", EGGO_URL).attr("target", "_blank").attr("rel", "noopener noreferrer");
+const EMAIL = "einargudnig@gmail.com";
 
 export const HireMe = <M>(h: Html.H<M>) =>
   h.div
@@ -30,18 +27,14 @@ export const HireMe = <M>(h: Html.H<M>) =>
           h.p
             .class("max-w-[52ch] leading-relaxed text-pretty")
             .children(
-              "I take on contract and consulting work through ",
-              eggoLink(h)
-                .class(
-                  "underline decoration-1 underline-offset-4 transition-colors hover:text-brand",
-                )
-                .children("Eggo"),
-              ", my consultancy. Get in touch there to start a project.",
+              "I take on contract and consulting work. We start with a chat about the problem, and I tell you honestly whether I can help. Then we agree on the scope and price in writing, you get something new to try every week, and the code is yours.",
             ),
-          eggoLink(h)
+          h.a
+            .attr("href", `mailto:${EMAIL}`)
             .class(
               "inline-block rounded-sm bg-brand px-4 py-2 font-medium text-brand-foreground transition-[filter,transform] duration-200 ease-[var(--ease-out)] hover:brightness-110 active:scale-[0.98]",
             )
-            .children("Go to eggo.is"),
+            .children("Email me"),
+          h.p.class("text-sm text-muted-foreground").children(EMAIL),
         ),
     );
