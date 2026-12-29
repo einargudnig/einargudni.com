@@ -1,6 +1,6 @@
 import type { Html } from "@effect/ui/html";
 
-const EMAIL = "einargudnig@gmail.com";
+const EMAIL = "einar@einargudni.com";
 
 export const HireMe = <M>(h: Html.H<M>) =>
   h.div
