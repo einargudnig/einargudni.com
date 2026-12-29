@@ -1,0 +1,435 @@
+@font-face {
+  font-family: Nunito;
+  src: url("/einbeiting/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  --ink: #21334a;
+  --paper: #fcfaf2;
+  --brick: #b83e34;
+  --brick-dark: #8f2b26;
+  --stone: #e6e0d4;
+  --stone-dark: #bfb8a8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    600 1.125rem/1.55 ui-rounded,
+    "SF Pro Rounded",
+    Nunito,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+p {
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brick);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brick);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+section {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+.sky {
+  background: linear-gradient(#78b3d9, #e0f0f2 78%, var(--paper));
+  padding-block: 2.5rem 1rem;
+  overflow: hidden;
+}
+
+.intro {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: clamp(3.25rem, 11vw, 8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.intro p {
+  margin-top: 1.25rem;
+  max-width: 19em;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.intro .soon {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.town {
+  position: relative;
+  aspect-ratio: 1500 / 1080;
+  width: 118%;
+  margin: 0 -9%;
+}
+
+.town img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.town img.shown {
+  visibility: visible;
+}
+
+.dial {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  margin: -0.5rem auto 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 var(--stone-dark);
+}
+
+.dial label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-weight: 800;
+}
+
+.dial output {
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dial input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: manipulation;
+}
+
+.dial input::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(var(--brick), var(--brick)) 0 / var(--done, 50%) 100% no-repeat
+    var(--stone);
+}
+
+.dial input::-moz-range-track {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(var(--brick), var(--brick)) 0 / var(--done, 50%) 100% no-repeat
+    var(--stone);
+}
+
+.dial input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 40px;
+  height: 36px;
+  margin-top: -14px;
+  border-radius: 8px;
+  background: var(--brick);
+  box-shadow: 0 6px 0 var(--brick-dark);
+}
+
+.dial input::-moz-range-thumb {
+  width: 40px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brick);
+  box-shadow: 0 6px 0 var(--brick-dark);
+}
+
+.dial p {
+  min-height: 1.55em;
+  font-size: 1rem;
+}
+
+.how {
+  display: grid;
+  gap: 3rem clamp(2rem, 7vw, 6rem);
+  align-items: center;
+}
+
+.how ol {
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.how li p {
+  margin-top: 0.35rem;
+}
+
+.phone {
+  width: min(100%, 20rem);
+  margin-inline: auto;
+  border-radius: 44px;
+  border: 9px solid var(--ink);
+}
+
+.seasons {
+  background: var(--stone);
+}
+
+.seasons .wrap > p {
+  margin-top: 1rem;
+}
+
+.year {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(1rem, 4vw, 4rem);
+}
+
+.year figcaption {
+  font-weight: 800;
+  text-align: center;
+}
+
+.places {
+  margin-top: 2.5rem;
+}
+
+.places div {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--stone-dark);
+}
+
+.places dd {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.ideas {
+  background: linear-gradient(var(--paper), #a9d0e4 22rem);
+}
+
+.fog {
+  display: grid;
+  align-items: center;
+}
+
+.fog p {
+  margin-top: 1rem;
+}
+
+.ideas ul {
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+}
+
+.ideas li p {
+  margin-top: 0.35rem;
+}
+
+.suggest {
+  margin-top: 3.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 #6f9fb9;
+}
+
+.suggest h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.suggest p {
+  margin-top: 0.6rem;
+}
+
+.block {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  background: var(--brick);
+  box-shadow: 0 6px 0 var(--brick-dark);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.block:active {
+  transform: translateY(6px);
+  box-shadow: none;
+}
+
+.suggest .address {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
+
+.help {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.help a {
+  color: inherit;
+}
+
+.help :focus-visible {
+  outline-color: currentColor;
+}
+
+.help dl {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 2rem 4rem;
+}
+
+.help dt {
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.help dd {
+  margin-top: 0.35rem;
+}
+
+footer {
+  margin-top: 4rem;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 1rem;
+}
+
+.policy {
+  padding-block: 3rem 5rem;
+}
+
+.policy h1 {
+  margin-top: 2rem;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.policy h2 {
+  margin-top: 4rem;
+}
+
+.policy h3 {
+  margin-top: 2rem;
+}
+
+.policy p {
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 56rem) {
+  .town {
+    width: 96%;
+    margin: -15rem -13% 0 auto;
+  }
+
+  .dial {
+    margin: max(-11rem, -11vw) 0 0;
+  }
+
+  .how {
+    grid-template-columns: 1fr 22rem;
+  }
+
+  .fog {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ideas ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .suggest {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .block {
+    margin-top: 0;
+  }
+
+  .places div {
+    grid-template-columns: 15rem 1fr;
+    align-items: baseline;
+  }
+
+  .help dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

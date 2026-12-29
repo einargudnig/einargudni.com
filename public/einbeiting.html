@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="is">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Einbeiting: byggðu Ísland á meðan þú einbeitir þér</title>
+    <meta
+      name="description"
+      content="Einbeitingarapp fyrir iPhone. Veldu íslenskan bæ, leggðu símann frá þér og sjáðu hann rísa, kubb fyrir kubb."
+    />
+    <meta name="theme-color" content="#78b3d9" />
+    <meta property="og:title" content="Einbeiting" />
+    <meta property="og:description" content="Byggðu Ísland á meðan þú einbeitir þér." />
+    <meta property="og:image" content="https://einargudni.com/einbeiting/og.png" />
+    <meta property="og:url" content="https://einbeiting.einargudni.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://einbeiting.einargudni.com/" />
+    <link rel="icon" href="/einbeiting/icon.png" />
+    <link rel="apple-touch-icon" href="/einbeiting/icon.png" />
+    <link rel="stylesheet" href="/einbeiting/style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="sky">
+        <div class="wrap">
+          <div class="intro">
+            <h1>Einbeiting</h1>
+            <p>Leggðu símann frá þér og byggðu Ísland á meðan, kubb fyrir kubb.</p>
+            <p class="soon">Væntanlegt fyrir iPhone.</p>
+          </div>
+          <div class="town" id="town">
+            <img
+              class="shown"
+              src="/einbeiting/f13.webp"
+              width="1500"
+              height="1080"
+              alt="Reykjavík úr kubbum: Hallgrímskirkja, Tjörnin og gamla höfnin innan um litrík hús"
+            />
+          </div>
+          <div class="dial" id="dial" hidden>
+            <label for="hours">Tími í einbeitingu <output id="time" for="hours"></output></label>
+            <input id="hours" type="range" min="0" max="13" value="0" />
+            <p id="built"></p>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <div class="wrap how">
+          <div>
+            <h2>Þú einbeitir þér, smiðirnir sjá um rest</h2>
+            <ol>
+              <li>
+                <h3>Veldu bæ</h3>
+                <p>Bæinn þar sem þú ólst upp, eða þann sem þig langar mest að sjá rísa.</p>
+              </li>
+              <li>
+                <h3>Leggðu símann frá þér</h3>
+                <p>Veldu 10, 25, 45 eða 60 mínútur og læstu símanum. Smiðirnir halda áfram.</p>
+              </li>
+              <li>
+                <h3>Sjáðu hvað reis</h3>
+                <p>
+                  Þokunni léttir, húsin rísa og kennileitin birtast eitt af öðru. Þegar bærinn er
+                  fullbyggður opnast vegurinn í þann næsta.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <img
+            class="phone"
+            src="/einbeiting/lota.webp"
+            width="780"
+            height="1695"
+            loading="lazy"
+            alt="Skjámynd úr appinu: Akureyri í byggingu og tæpar 25 mínútur eftir af lotunni"
+          />
+        </div>
+      </section>
+
+      <section class="seasons">
+        <div class="wrap">
+          <h2>Bærinn fylgir árinu</h2>
+          <p>Það snjóar á veturna, laufin roðna á haustin og jólaljósin kvikna í desember.</p>
+          <div class="year">
+            <figure>
+              <img
+                src="/einbeiting/s-paskar.webp"
+                width="1100"
+                height="850"
+                loading="lazy"
+                alt="Vík í Mýrdal um páska, með litrík egg í grasinu"
+              />
+              <figcaption>Páskar</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/einbeiting/s-sumar.webp"
+                width="1100"
+                height="850"
+                loading="lazy"
+                alt="Vík í Mýrdal að sumri"
+              />
+              <figcaption>Sumar</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/einbeiting/s-haust.webp"
+                width="1100"
+                height="850"
+                loading="lazy"
+                alt="Vík í Mýrdal að hausti, með appelsínugul tré"
+              />
+              <figcaption>Haust</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/einbeiting/s-jol.webp"
+                width="1100"
+                height="850"
+                loading="lazy"
+                alt="Vík í Mýrdal um jól, með snjó og ljós á þökum"
+              />
+              <figcaption>Jól</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>26 bæir bíða í þokunni</h2>
+          <dl class="places">
+            <div>
+              <dt>Höfuðborgarsvæðið</dt>
+              <dd>Reykjavík, Kópavogur, Hafnarfjörður</dd>
+            </div>
+            <div>
+              <dt>Suðurnes</dt>
+              <dd>Keflavík</dd>
+            </div>
+            <div>
+              <dt>Suðurland</dt>
+              <dd>Hveragerði, Selfoss, Hvolsvöllur, Vestmannaeyjar, Vík í Mýrdal</dd>
+            </div>
+            <div>
+              <dt>Austurland</dt>
+              <dd>
+                Höfn í Hornafirði, Djúpivogur, Egilsstaðir, Seyðisfjörður, Eskifjörður,
+                Neskaupstaður
+              </dd>
+            </div>
+            <div>
+              <dt>Norðurland</dt>
+              <dd>Húsavík, Akureyri, Dalvík, Siglufjörður, Sauðárkrókur, Blönduós</dd>
+            </div>
+            <div>
+              <dt>Vestfirðir</dt>
+              <dd>Ísafjörður</dd>
+            </div>
+            <div>
+              <dt>Vesturland</dt>
+              <dd>Stykkishólmur, Grundarfjörður, Borgarnes, Akranes</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="ideas" id="hugmyndir">
+        <div class="wrap">
+          <div class="fog">
+            <div>
+              <h2>Enn í þokunni</h2>
+              <p>Þetta gæti bæst við appið síðar. Ekkert er ákveðið, svo þú getur haft áhrif.</p>
+            </div>
+            <img src="/einbeiting/f0.webp" width="1500" height="1080" loading="lazy" alt="" />
+          </div>
+          <ul>
+            <li>
+              <h3>Kubbamynt</h3>
+              <p>
+                Safnaðu mynt með einbeitingunni og notaðu hana til að skreyta bæinn eða kaupa fleiri
+                kennileiti.
+              </p>
+            </li>
+            <li>
+              <h3>Hópar</h3>
+              <p>Byggið bæ saman: vinirnir, bekkurinn eða vinnustaðurinn.</p>
+            </li>
+            <li>
+              <h3>Erfið stilling</h3>
+              <p>
+                Lokar á önnur öpp þangað til lotunni lýkur. Fyrir þau sem treysta sér ekki alveg.
+              </p>
+            </li>
+            <li>
+              <h3>Dagar í röð</h3>
+              <p>Sjáðu hve marga daga í röð þú hefur byggt, og haltu röðinni gangandi.</p>
+            </li>
+            <li>
+              <h3>Niðurrifsgengi</h3>
+              <p>
+                Ef þú gefst upp á lotunni mætir gengið á svæðið og rífur hluta af því sem þú
+                byggðir.
+              </p>
+            </li>
+            <li>
+              <h3>Veðrið úti</h3>
+              <p>Þegar rignir á Húsavík rignir líka á kubbana þar.</p>
+            </li>
+          </ul>
+          <div class="suggest">
+            <div>
+              <h3>Hvað myndir þú vilja sjá?</h3>
+              <p>
+                Segðu okkur hvaða hugmynd þér líst best á, eða sendu okkur þína eigin. Allar
+                hugmyndir eru vel þegnar, stórar og smáar.
+              </p>
+            </div>
+            <div>
+              <a
+                class="block"
+                href="mailto:einbeiting@einargudni.com?subject=Hugmynd%20fyrir%20Einbeitingu"
+                >Senda hugmynd</a
+              >
+              <p class="address">einbeiting@einargudni.com</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="help" id="hjalp">
+      <div class="wrap">
+        <h2>Hjálp</h2>
+        <dl>
+          <div>
+            <dt>Hvað gerist ef ég fer úr appinu?</dt>
+            <dd>
+              Þá lýkur lotunni, en það sem þú hefur byggt stendur áfram. Þú mátt læsa símanum og
+              svara símtölum.
+            </dd>
+          </div>
+          <div>
+            <dt>Hvar eru bæirnir mínir geymdir?</dt>
+            <dd>Í símanum þínum. Ef þú eyðir appinu hverfa bæirnir með því.</dd>
+          </div>
+          <div>
+            <dt>Þarf ég að búa til aðgang?</dt>
+            <dd>Nei. Þú opnar appið, velur bæ og byrjar.</dd>
+          </div>
+          <div>
+            <dt>Fannstu villu, eða vantar bæinn þinn?</dt>
+            <dd>
+              Sendu póst á <a href="mailto:einbeiting@einargudni.com">einbeiting@einargudni.com</a>.
+            </dd>
+          </div>
+        </dl>
+        <footer>
+          <p lang="en">
+            Einbeiting is an Icelandic focus timer for iPhone. For support in English, write to the
+            address above.
+          </p>
+          <p><a href="/einbeiting/privacy">Persónuvernd / Privacy policy</a></p>
+          <p><a href="https://einargudni.com/">einargudni.com</a></p>
+        </footer>
+      </div>
+    </section>
+
+    <script>
+      const stages = [
+        ["0 klst.", "Bærinn er enn í þoku."],
+        ["2 klst.", "12 reitir af 48 eru risnir."],
+        ["4 klst.", "Hallgrímskirkja er risin."],
+        ["6 klst.", "21 reitur af 48 er risinn."],
+        ["8 klst.", "Hálfur bærinn er risinn."],
+        ["10 klst.", "Bátarnir eru komnir í gömlu höfnina."],
+        ["11 klst.", "31 reitur af 48 er risinn."],
+        ["13 klst.", "34 reitir af 48 eru risnir."],
+        ["15 klst.", "36 reitir af 48 eru risnir."],
+        ["17 klst.", "Endurnar eru mættar á Tjörnina."],
+        ["19 klst.", "40 reitir af 48 eru risnir."],
+        ["21 klst.", "43 reitir af 48 eru risnir."],
+        ["23 klst.", "Bara þrír reitir eftir."],
+        ["25 klst.", "Reykjavík er fullbyggð!"],
+      ];
+      const town = document.getElementById("town");
+      const hours = document.getElementById("hours");
+      const last = stages.length - 1;
+      const finished = town.querySelector("img");
+      const frames = stages.map((_, index) => {
+        if (index === last) return finished;
+        const frame = new Image(1500, 1080);
+        frame.alt = "";
+        frame.src = `/einbeiting/f${index}.webp`;
+        town.append(frame);
+        return frame;
+      });
+
+      const show = (index) => {
+        frames.forEach((frame, i) => frame.classList.toggle("shown", i === index));
+        const [time, built] = stages[index];
+        hours.value = index;
+        hours.style.setProperty("--done", `${(index / last) * 100}%`);
+        hours.setAttribute("aria-valuetext", `${time} ${built}`);
+        document.getElementById("time").textContent = time;
+        document.getElementById("built").textContent = built;
+      };
+
+      let timer;
+      hours.addEventListener("input", () => {
+        clearInterval(timer);
+        show(Number(hours.value));
+      });
+
+      const start = () => {
+        document.getElementById("dial").hidden = false;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(5);
+        let index = 0;
+        show(index);
+        timer = setInterval(() => {
+          index += 1;
+          show(index);
+          if (index === 9) clearInterval(timer);
+        }, 450);
+      };
+      // If an image is missing, the finished town simply stays.
+      Promise.all(frames.map((frame) => frame.decode())).then(start, () => {});
+    </script>
+  </body>
+</html>
