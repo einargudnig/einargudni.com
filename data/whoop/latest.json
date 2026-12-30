@@ -12,14 +12,14 @@
   "strain": 4.5,
   "trends": {
     "days": 30,
-    "avgRecovery": 60,
+    "avgRecovery": 61,
     "avgSleep": 6.1,
-    "workouts": 19
+    "workouts": 18
   },
   "insight": {
-    "afterGood": 67,
+    "afterGood": 70,
     "afterShort": 58,
-    "sleepDelta": 9,
+    "sleepDelta": 12,
     "enough": true
   }
 }
