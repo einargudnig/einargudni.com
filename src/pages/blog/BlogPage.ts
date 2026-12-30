@@ -87,7 +87,6 @@ export const BlogPage = Html.component({
               summary: post.description ?? post.excerpt,
             })),
           ),
-          LedgerEmpty(h).children("Older posts are still being migrated from the previous site."),
         ],
       }),
       sortedDives.length > 0 &&
