@@ -4,6 +4,8 @@ import { Effect, Schema } from "effect";
 import { BirthdayConfetti } from "./components/BirthdayConfetti.ts";
 import { KeyboardNav } from "./components/KeyboardNav.ts";
 import { Masthead } from "./components/Masthead.ts";
+import { Motto } from "./components/Motto.ts";
+import { PkillCat } from "./components/PkillCat.ts";
 import { WebMCP } from "./components/WebMCP.ts";
 import { AboutPage } from "./pages/about/AboutPage.ts";
 import { BlogPage } from "./pages/blog/BlogPage.ts";
@@ -121,7 +123,7 @@ export const App = Html.component({
             "mt-24 mb-8 grid grid-cols-[1fr_auto] gap-4 border-t border-foreground pt-3 text-sm text-muted-foreground",
           )
           .children(
-            h.span.children("Don't half ass it."),
+            Motto(h, {}),
             h.span
               .class("flex items-center gap-4 tabular-nums")
               .children(
@@ -137,6 +139,7 @@ export const App = Html.component({
               ),
           ),
         KeyboardNav(h, {}),
+        PkillCat(h, {}),
       ),
 });
 

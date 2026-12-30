@@ -6,7 +6,7 @@ import { EDITION_KEY, type Pref, PREFS, resolveEdition } from "@/lib/edition";
 const PrefSchema = Schema.Literals(["auto", "day", "night"]);
 const Edition = Schema.Literals(["day", "night"]);
 
-const readPref = (): Pref => {
+export const readPref = (): Pref => {
   try {
     const value = localStorage.getItem(EDITION_KEY);
     return PREFS.includes(value as Pref) ? (value as Pref) : "auto";
@@ -15,11 +15,13 @@ const readPref = (): Pref => {
   }
 };
 
-const apply = (pref: Pref) => {
-  const night = resolveEdition(pref) === "night";
+export const printEdition = (edition: "day" | "night") => {
+  const night = edition === "night";
   document.documentElement.classList.toggle("dark", night);
   document.documentElement.style.colorScheme = night ? "dark" : "light";
 };
+
+export const apply = (pref: Pref) => printEdition(resolveEdition(pref));
 
 const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 

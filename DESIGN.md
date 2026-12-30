@@ -241,6 +241,15 @@ Motion explains a change of place; it never decorates. Everything below is skipp
 - **Heading anchors:** a `§` in the left margin, shown on hover or focus.
 - **Durations:** 120–300ms for state, 700ms only for the edition. Ease with `--ease-out`.
 
+## Hidden things
+
+Four, all in ink and all still until the reader does something. A new one must come from the almanac or from something published here.
+
+- **The day's rule:** the sunrise and sunset times open a 24-hour rule in the masthead. Dragging the sun turns the edition over at dusk; closing it restores the reader's own.
+- **Named days:** the masthead prints the Icelandic almanac's name for today, on days that have one (`lib/almanac.ts`).
+- **The motto** half-asses itself when clicked, then finishes.
+- **`pkill cat`**, typed anywhere, quits the page and links to the post.
+
 ## Do's and Don'ts
 
 ### Do:

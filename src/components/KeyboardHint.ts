@@ -19,6 +19,8 @@ const bindings = [
   { keys: "d / u", label: "Half-page down / up" },
   { keys: "G", label: "Bottom" },
   { keys: "g g", label: "Top" },
+  { divider: true, label: "Please don't" },
+  { keys: "pkill cat", label: "Quit everything" },
 ] as const;
 
 const wasDismissed = () => {

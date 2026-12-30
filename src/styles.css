@@ -503,3 +503,74 @@
 .heading-anchor:focus-visible {
   opacity: 1;
 }
+
+/* The day as a rule: a hairline for 24 hours, a heavier stretch while the sun
+   is up, and the sun itself, hollow at night like the edition mark. */
+.sun-rule {
+  display: block;
+  width: 100%;
+  height: 24px;
+  appearance: none;
+  cursor: grab;
+  background:
+    linear-gradient(
+        to right,
+        transparent var(--rise),
+        var(--foreground) var(--rise) var(--set),
+        transparent var(--set)
+      )
+      0 50% / 100% 3px no-repeat,
+    linear-gradient(var(--border), var(--border)) 0 50% / 100% 1px no-repeat;
+}
+
+.sun-rule:active {
+  cursor: grabbing;
+}
+
+.sun-rule::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+.sun-rule::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+.sun-rule-night::-webkit-slider-thumb {
+  background: var(--background);
+}
+
+.sun-rule-night::-moz-range-thumb {
+  background: var(--background);
+}
+
+/* The footer motto, stopped after "Don't half" for a moment. */
+.half-assed {
+  animation: half-assed 2.2s var(--ease-out);
+}
+
+@keyframes half-assed {
+  0%,
+  70% {
+    clip-path: inset(0 38% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+/* Waits for the page to finish quitting. */
+.pkill-cat {
+  animation: fade-in-up 0.25s 1.1s var(--ease-out) both;
+}

@@ -48,7 +48,7 @@ export const Masthead = <M>(h: Html.H<M>, pathname: string) =>
           ),
       ),
     h.div
-      .class("flex items-center justify-between gap-4 pt-2")
+      .class("relative flex items-center justify-between gap-4 pt-2")
       .children(
         SunTimes(h, {}),
         h.div
