@@ -43,6 +43,8 @@ const monthLabels = (weeks: ReadonlyArray<Week>) => {
     const date = parseDay(first.date);
     const month = date.getUTCMonth();
     if (month === lastMonth) return;
+    // The year starts mid-month, so its first label can have the next one on top of it.
+    if (labels.has(i - 1)) labels.delete(i - 1);
     labels.set(i, date.toLocaleString("en", { month: "short", timeZone: "UTC" }));
     lastMonth = month;
   });
@@ -83,39 +85,45 @@ const Graph = <M>(h: Html.H<M>, data: ContributionData) => {
         h.span.children("More"),
       ),
     ),
-    h.div.class("w-full overflow-x-auto").children(
+    // Right-to-left only as a scroller: a narrow screen opens on the latest weeks.
+    h.div.class("w-full overflow-x-auto [direction:rtl]").children(
       h.div
-        .class("grid text-xs text-muted-foreground mb-1.5")
-        .style(columns)
+        .class("[direction:ltr]")
+        .style({ minWidth: `${totalWeeks * 12 - 2}px` })
         .children(
-          weeks.map((week, i) => {
-            const label = i <= totalWeeks - 3 ? labels.get(i) : undefined;
-            return h.div
-              .key(weekKey(week, i))
-              .class("min-w-0")
-              .children(label ? h.span.children(label) : null);
-          }),
-        ),
-      h.div
-        .class("grid w-full")
-        .style(columns)
-        .children(
-          weeks.map((week, i) =>
-            h.div
-              .key(weekKey(week, i))
-              .class("grid")
-              .style({ gridTemplateRows: "repeat(7, 1fr)", gap: "2px" })
-              .children(
-                week.map((day) =>
-                  h.div
-                    .key(day.date)
-                    .attr("title", dayTitle(day))
-                    .class(
-                      `aspect-square w-full rounded-[2px] ${LEVEL_CLASSES[day.level] ?? LEVEL_CLASSES[0]}`,
+          h.div
+            .class("grid text-xs text-muted-foreground mb-1.5")
+            .style(columns)
+            .children(
+              weeks.map((week, i) => {
+                const label = i <= totalWeeks - 3 ? labels.get(i) : undefined;
+                return h.div
+                  .key(weekKey(week, i))
+                  .class("min-w-0")
+                  .children(label ? h.span.children(label) : null);
+              }),
+            ),
+          h.div
+            .class("grid w-full")
+            .style(columns)
+            .children(
+              weeks.map((week, i) =>
+                h.div
+                  .key(weekKey(week, i))
+                  .class("grid")
+                  .style({ gridTemplateRows: "repeat(7, 1fr)", gap: "2px" })
+                  .children(
+                    week.map((day) =>
+                      h.div
+                        .key(day.date)
+                        .attr("title", dayTitle(day))
+                        .class(
+                          `aspect-square w-full rounded-[2px] ${LEVEL_CLASSES[day.level] ?? LEVEL_CLASSES[0]}`,
+                        ),
                     ),
-                ),
+                  ),
               ),
-          ),
+            ),
         ),
     ),
   );

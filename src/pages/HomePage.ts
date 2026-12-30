@@ -1,16 +1,15 @@
 import { Html, HtmlHead } from "@effect/ui/html";
 import { Schema } from "effect";
-import { ArrowRight, ArrowUpRight } from "lucide";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide";
 import { deepDives, home as homeEntries, posts, projects as projectEntries } from "virtual:content";
 import { formatShortDate } from "@/lib/utils";
 import { whoopSnapshot } from "@/lib/whoop";
 import { orderWork, publishedWork } from "@/lib/work";
 import { GitHubContributions } from "../components/GitHubContributions.ts";
+import { HealthTable } from "../components/HealthTable.ts";
 import { HireMe } from "../components/HireMe.ts";
 import { Icon } from "../components/Icon.ts";
 import { Ledger, LedgerEmpty } from "../components/Ledger.ts";
-import { LifeOsHealth } from "../components/LifeOsHealth.ts";
-import { WhoopStats } from "../components/WhoopStats.ts";
 import { WorkList } from "../components/WorkList.ts";
 import { AppRoute } from "../routes.ts";
 
@@ -19,6 +18,9 @@ const USE_CASES = AppRoute.print(AppRoute.UseCases());
 
 const projects = [...projectEntries].sort((a, b) => a.order - b.order);
 const [home] = homeEntries;
+
+// Enough to show the range; the rest fold away so the page stays readable.
+const PROJECTS_SHOWN = 6;
 
 const work = [
   {
@@ -70,8 +72,10 @@ const ELSEWHERE = [
   { href: AppRoute.print(AppRoute.Someday()), title: "Someday", blurb: "Long-term focus" },
 ];
 
-const rowLink =
-  "group grid gap-x-6 gap-y-0.5 border-t border-border py-3 first:border-t-0 sm:grid-cols-[7rem_1fr_auto]";
+// The hairline belongs to the row, not to the link inside it: the link is
+// always its row's first child, so `first:border-t-0` there hides every rule.
+const row = "border-t border-border first:border-t-0";
+const rowLink = "group grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[7rem_1fr_auto]";
 const rowTitle = "underline-offset-4 decoration-1 group-hover:text-brand group-hover:underline";
 
 const Hero = <M>(h: Html.H<M>) =>
@@ -135,11 +139,10 @@ const Project = <M>(h: Html.H<M>, project: (typeof projectEntries)[number]) => {
   const link = h.a.attr("href", project.url);
   return h.li
     .key(project.title)
+    .class(row)
     .children(
       (external ? link.attr("target", "_blank").attr("rel", "noopener noreferrer") : link)
-        .class(
-          "group grid gap-x-6 gap-y-1 border-t border-border py-3 sm:grid-cols-[10rem_1fr_auto] first:border-t-0",
-        )
+        .class(rowLink)
         .children(
           h.span.class("font-medium").children(h.span.class(rowTitle).children(project.title)),
           h.span
@@ -160,22 +163,56 @@ const Project = <M>(h: Html.H<M>, project: (typeof projectEntries)[number]) => {
     );
 };
 
+const projectList = <M>(h: Html.H<M>, entries: typeof projects) =>
+  h.ol.children(entries.map((project) => Project(h, project)));
+
+// A native <details>, so the rest opens without a message and stays in the
+// prerendered page for search and for readers without scripts.
+const Projects = <M>(h: Html.H<M>) => {
+  const rest = projects.slice(PROJECTS_SHOWN);
+  return h.div.children(
+    projectList(h, projects.slice(0, PROJECTS_SHOWN)),
+    rest.length > 0
+      ? h.details
+          .class("group/more border-t border-border")
+          .children(
+            h.summary
+              .class(
+                "flex cursor-pointer list-none items-center justify-between rounded-sm py-3 text-sm text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden",
+              )
+              .children(
+                h.span.class("tabular-nums").children(`${rest.length} more`),
+                Icon(
+                  h,
+                  ChevronDown,
+                  "h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-open/more:rotate-180 motion-reduce:transition-none",
+                ),
+              ),
+            h.div.class("border-t border-border").children(projectList(h, rest)),
+          )
+      : null,
+  );
+};
+
 const Writing = <M>(h: Html.H<M>) =>
   h.ol.children(
     latestWriting.map((entry) =>
-      h.li.key(entry.permalink).children(
-        h.a
-          .attr("href", entry.permalink)
-          .class(rowLink)
-          .children(
-            h.time
-              .attr("datetime", entry.date)
-              .class("text-sm text-muted-foreground tabular-nums")
-              .children(formatShortDate(entry.date)),
-            h.span.class(rowTitle).children(entry.title),
-            h.span.class("text-sm text-muted-foreground").children(entry.kind),
-          ),
-      ),
+      h.li
+        .key(entry.permalink)
+        .class(row)
+        .children(
+          h.a
+            .attr("href", entry.permalink)
+            .class(rowLink)
+            .children(
+              h.time
+                .attr("datetime", entry.date)
+                .class("text-sm text-muted-foreground tabular-nums sm:pt-0.5")
+                .children(formatShortDate(entry.date)),
+              h.span.class(`font-medium ${rowTitle}`).children(entry.title),
+              h.span.class("text-sm text-muted-foreground sm:pt-0.5").children(entry.kind),
+            ),
+        ),
     ),
   );
 
@@ -184,7 +221,7 @@ const Experience = <M>(h: Html.H<M>) =>
     work.map((job) =>
       h.li
         .key(job.company)
-        .class("grid grid-cols-[7rem_1fr] gap-x-6 border-t border-border py-3 first:border-t-0")
+        .class(`grid grid-cols-[7rem_1fr] gap-x-6 py-3 ${row}`)
         .children(
           h.span
             .class("text-sm text-muted-foreground tabular-nums")
@@ -208,25 +245,20 @@ const Experience = <M>(h: Html.H<M>) =>
 const Elsewhere = <M>(h: Html.H<M>) =>
   h.ol.children(
     ELSEWHERE.map(({ href, title, blurb }) =>
-      h.li.key(href).children(
-        h.a
-          .attr("href", href)
-          .class(
-            "group grid grid-cols-[7rem_1fr] gap-x-6 border-t border-border py-3 first:border-t-0",
-          )
-          .children(
-            h.span.class(`font-medium ${rowTitle}`).children(title),
-            h.span.class("text-sm text-muted-foreground sm:pt-0.5").children(blurb),
-          ),
-      ),
+      h.li
+        .key(href)
+        .class(row)
+        .children(
+          h.a
+            .attr("href", href)
+            .class("group grid grid-cols-[7rem_1fr] gap-x-6 py-3")
+            .children(
+              h.span.class(`font-medium ${rowTitle}`).children(title),
+              h.span.class("pt-0.5 text-sm text-muted-foreground").children(blurb),
+            ),
+        ),
     ),
   );
-
-// Committed data, so there is nothing to await: this renders into the prerendered HTML
-// and never re-renders. The old version suspended on a query and drew the rings in after
-// hydration — a visible pop, for numbers that only change once a day.
-const Health = <M>(h: Html.H<M>) =>
-  h.div.class("space-y-6").children(WhoopStats(h, whoopSnapshot), LifeOsHealth(h, whoopSnapshot));
 
 export const HomePage = Html.component({
   name: "HomePage",
@@ -259,15 +291,15 @@ export const HomePage = Html.component({
         children: [SelectedWork(h)],
       }),
       Ledger(h, {
-        title: "Things I've built",
-        aside: String(projects.length),
-        children: [h.ol.children(projects.map((project) => Project(h, project)))],
-      }),
-      Ledger(h, {
         title: "Writing",
         href: AppRoute.print(AppRoute.Blog()),
         aside: "All writing",
         children: [Writing(h)],
+      }),
+      Ledger(h, {
+        title: "Things I've built",
+        aside: String(projects.length),
+        children: [Projects(h)],
       }),
       h.div
         .class("grid gap-20 md:grid-cols-2 md:gap-10")
@@ -278,7 +310,7 @@ export const HomePage = Html.component({
       Ledger(h, {
         title: "Health",
         aside: "Whoop",
-        children: [h.div.class("pt-4").children(Health(h))],
+        children: [HealthTable(h, whoopSnapshot)],
       }),
       Ledger(h, {
         title: "Activity",

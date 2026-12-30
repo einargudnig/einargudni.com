@@ -192,6 +192,13 @@ The almanac table, the site's reusable unit.
 - **Rows:** hairline between rows (none above the first; the head rule does that job). Date/label column in faded Label type; entry title in ink at 500 that underlines on row hover; metadata in faded ink.
 - **Empty:** an empty table still prints its hairline and a faded sentence, so absence reads as designed.
 
+- **Fold:** a long table prints its first rows (six on the homepage) and closes with a faded "N more" row, a native `details` with a chevron. The head still counts every entry.
+- **Hairline goes on the row (`li`), never on the link inside it.**
+
+### Figures table
+
+Health on the homepage: a real `table` with the reading's date and "30-day avg" as faded column heads, then label, figure and average per row. The figure is 1.5rem/600 tabular, its unit or detail beside it in faded Label type. Numbers are printed, never drawn as rings or gauges.
+
 ### Facts table
 
 The case-study header: a definition list opened by a full-weight ink rule, each row a 7rem faded label and an ink value, hairline under every row. Period is tabular; Outcome is set at 1rem/500 as the row that matters.

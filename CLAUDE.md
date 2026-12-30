@@ -255,7 +255,7 @@ The rules that make it safe to leave unattended:
 - The script refuses to write an older `date` than what is committed, and refuses a reading
   more than three days old — a lagging replica fails the job instead of quietly replacing
   good numbers with older ones.
-- `WhoopStats` prints "N days old, sync is behind" when the committed snapshot lags. The old
+- `HealthTable` prints "N days old, sync is behind" when the committed snapshot lags. The old
   pipeline died in the `einar-os` → `einargudni.com` rename and the site showed a five-week-old
   score that looked normal; the label is there so that cannot happen silently again.
 - Deploy runs before the commit: a failed deploy leaves the repo unchanged and the next run
