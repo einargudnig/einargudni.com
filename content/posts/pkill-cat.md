@@ -1,4 +1,4 @@
-I was watching a coding agent work on a redesign for [Eggó](https://eggo.is).
+I was watching a coding agent work on a redesign for Eggó.
 It had split the job into four subagents, each building a different design
 direction as a standalone HTML page and screenshotting it with Playwright. A
 normal afternoon.
