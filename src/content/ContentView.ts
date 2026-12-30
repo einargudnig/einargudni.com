@@ -50,6 +50,18 @@ const HEADING_CLASS: Record<number, string> = {
 const LIST_TYPES: ReadonlyArray<string> = ["disc", "circle", "check", "number", "none"];
 const LIST_GAPS: ReadonlyArray<string> = ["tight", "normal", "loose"];
 
+// Longer code may still wrap; a flag like `-n` never splits after its dash.
+const UNBROKEN_CODE = 24;
+
+// Many entries start at h3 with no h2 above it, which skips a level under the
+// title and prints their sections smaller than other entries'. Those move up.
+const liftOf = (document: Markdown.Document) => {
+  const levels = document.blocks.flatMap((block) =>
+    block._tag === "Heading" ? [block.level] : [],
+  );
+  return levels.length > 0 && Math.min(...levels) === 3 ? 1 : 0;
+};
+
 interface Outline {
   readonly headings: Array<TocHeading>;
   // Lists drawn by a StylishList island take its type and gap.
@@ -58,7 +70,7 @@ interface Outline {
   readonly tight: Set<Markdown.Paragraph>;
 }
 
-const outline = (document: Markdown.Document): Outline => {
+const outline = (document: Markdown.Document, lift = 0): Outline => {
   const result: Outline = { headings: [], listStyles: new Map(), tight: new Set() };
   const walk = (blocks: ReadonlyArray<Markdown.Block>) => {
     for (const block of blocks) {
@@ -66,7 +78,7 @@ const outline = (document: Markdown.Document): Outline => {
         case "Heading":
           if (block.level <= 3) {
             const title = plainText(block.content);
-            result.headings.push({ id: slugify(title), title, level: block.level });
+            result.headings.push({ id: slugify(title), title, level: block.level - lift });
           }
           break;
         case "Blockquote":
@@ -124,7 +136,7 @@ const LANGUAGE_NAME: Record<string, string> = {
 // An entry's h2 and h3 sections, for its contents. A short piece reads
 // better without one, so it takes four sections to earn it.
 export const contentsOf = (content: Content): ReadonlyArray<TocHeading> => {
-  const sections = outline(content.document).headings.filter(
+  const sections = outline(content.document, liftOf(content.document)).headings.filter(
     (heading) => heading.level === 2 || heading.level === 3,
   );
   return sections.length < 4 ? [] : sections;
@@ -140,17 +152,21 @@ export const ContentView = <M>(
   options: { readonly key?: string } = {},
 ) => {
   const key = options.key ?? "";
-  const { headings, listStyles, tight } = outline(content.document);
+  // Several entries on one page sit under headings of their own, so only an
+  // entry with the page to itself is lifted.
+  const lift = options.key === undefined ? liftOf(content.document) : 0;
+  const { headings, listStyles, tight } = outline(content.document, lift);
   return h.div.class("mdx-content").children(
     Markdown.view<M, never>(h, content.document, {
       views: {
         Heading: (_h, heading, inner) => {
-          const tag = (["h1", "h2", "h3", "h4", "h5", "h6"] as const)[heading.level - 1] ?? "h6";
+          const level = heading.level - lift;
+          const tag = (["h1", "h2", "h3", "h4", "h5", "h6"] as const)[level - 1] ?? "h6";
           const id = slugify(plainText(heading.content));
-          const anchored = heading.level === 2 || heading.level === 3;
+          const anchored = level === 2 || level === 3;
           return h[tag]
             .attr("id", id)
-            .class(`${HEADING_CLASS[heading.level] ?? ""}${anchored ? " relative" : ""}`)
+            .class(`${HEADING_CLASS[level] ?? ""}${anchored ? " relative" : ""}`)
             .children(
               anchored
                 ? h.a
@@ -188,7 +204,9 @@ export const ContentView = <M>(
             : h.a.attr("href", link.url).children(inner),
         Image: (_h, image) => CaptionedImage(h, { src: image.url, alt: image.alt }),
         InlineCode: (_h, { value }) =>
-          h.code.class("inline-code").children(value),
+          h.code
+            .class("inline-code", value.length <= UNBROKEN_CODE ? "whitespace-nowrap" : "")
+            .children(value),
         Blockquote: (_h, _, blocks) => Blockquote(h, { children: blocks }),
         List: (_h, list, items) =>
           StylishList(h, {

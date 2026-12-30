@@ -35,7 +35,7 @@ export const WorkList = <M>(h: Html.H<M>, entries: ReadonlyArray<WorkEntry>) =>
               h.span
                 .class("text-sm text-muted-foreground sm:pt-0.5 sm:text-right")
                 .children(
-                  entry.client,
+                  entry.engagement === "personal" ? null : entry.client,
                   entry.kind === "agent"
                     ? h.span.class("whitespace-nowrap text-foreground").children(" · agents")
                     : null,

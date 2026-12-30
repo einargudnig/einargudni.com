@@ -1,8 +1,6 @@
 import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import {
-  ArrowDown,
-  ArrowRight,
   Check,
   ExternalLink as ExternalLinkIcon,
 } from "lucide";
@@ -28,9 +26,9 @@ export type ListType = NonNullable<Attrs<"StylishList">["type"]>;
 export type ListGap = NonNullable<Attrs<"StylishList">["gap"]>;
 
 const LIST_GAP: Record<ListGap, string> = {
-  tight: "space-y-1",
-  normal: "space-y-2",
-  loose: "space-y-4",
+  tight: "[--list-gap:0.25rem]",
+  normal: "[--list-gap:0.5rem]",
+  loose: "[--list-gap:1rem]",
 };
 
 const LIST_ICON: Record<ListType, ListIcon> = {
@@ -194,46 +192,42 @@ export const islandViews = <M>(context: {
   // the one recurring visual on the site: every case study is "an agent inside a
   // system that already exists", and this is that system. Stacks on phones.
   Architecture: (h: Html.H<M>, { nodes, caption }: Attrs<"Architecture">) =>
-    h.figure.class("not-prose my-10 border-y border-foreground py-5").children(
+    h.figure.class("not-prose my-10").children(
       h.ol
-        .class("flex flex-col items-stretch gap-1 md:flex-row md:items-stretch md:gap-0")
+        .class("border-t border-foreground border-b border-b-border")
         .children(
-          nodes.flatMap((node, index) => [
-            index > 0 &&
-              h.li
-                .key(`arrow-${index}`)
-                .attr("aria-hidden", "true")
-                .class("flex items-center justify-center text-muted-foreground md:px-1.5")
-                .children(
-                  Icon(h, ArrowDown, "h-4 w-4 md:hidden").attr("stroke-width", "1.75"),
-                  Icon(h, ArrowRight, "hidden h-4 w-4 md:block").attr("stroke-width", "1.75"),
-                ),
+          nodes.map((node, index) =>
             h.li
-              .key(`node-${index}`)
-              .class("flex-1 rounded-sm border border-border px-3 py-2.5")
+              .key(String(index))
+              .class(
+                "relative grid gap-x-6 border-t border-border py-2.5 pl-7 first:border-t-0 sm:grid-cols-[11rem_1fr]",
+              )
               .children(
-                h.p
-                  .class("flex items-center gap-2 font-mono text-[13px] font-medium leading-tight")
+                h.span
+                  .attr("aria-hidden", "true")
+                  .class("absolute top-0 left-0 flex h-full w-4 justify-center")
                   .children(
-                    h.span
-                      .attr("aria-hidden", "true")
-                      .class(
+                    index < nodes.length - 1 &&
+                      h.span.class("absolute top-[1.375rem] -bottom-[1.375rem] w-px bg-foreground"),
+                    h.span.class(
+                      `absolute top-[1.1875rem] z-1 h-1.5 w-1.5 rounded-full border border-foreground ${
                         index === 0 || index === nodes.length - 1
-                          ? "h-1.5 w-1.5 shrink-0 rounded-full bg-foreground"
-                          : "h-1.5 w-1.5 shrink-0 rounded-full border border-foreground",
-                      ),
-                    node.label,
+                          ? "bg-foreground"
+                          : "bg-background"
+                      }`,
+                    ),
                   ),
+                h.p.class("text-base font-medium").children(node.label),
                 node.detail &&
                   h.p
-                    .class("mt-1 text-xs text-muted-foreground leading-snug")
+                    .class("text-sm leading-6 text-pretty text-muted-foreground")
                     .children(node.detail),
               ),
-          ]),
+          ),
         ),
       caption &&
         h.figcaption
-          .class("mt-4 max-w-[60ch] text-xs text-muted-foreground leading-relaxed")
+          .class("mt-3 max-w-[60ch] text-sm text-muted-foreground leading-relaxed text-pretty")
           .children(caption),
     ),
   Callout: (h: Html.H<M>, { type = "info", title }: Attrs<"Callout">, inner: Inner<M>) =>

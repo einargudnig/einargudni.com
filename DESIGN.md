@@ -217,14 +217,16 @@ A full-weight ink rule under the name and sections: "Einar Gudni" as Title on th
 
 - **Header:** the title as Headline, an optional dek in faded ink (52ch), then a meta line: short date · "N min read", ending in a hairline that runs to the column edge.
 - **Contents:** with four or more sections, a ledger of them sits sticky in the right margin from xl, the current section marked by a 1px ink bar; below xl it collapses into a ruled `details` row above the prose.
-- **End-matter:** a full-weight rule, Older and Newer entries side by side, then a hairline over "All writing" and "Work with me". An empty neighbour slot prints nothing.
+- **End-matter:** a full-weight rule, Older and Newer entries side by side, then a hairline over "All writing" and "Work with me". An empty neighbour slot prints nothing. A post that a use case names as related links back to it. Use cases end with the same Older and Newer pair.
 
 ### Prose components
 
 - **Callout:** an `aside` between an ink rule and a hairline, a faded label (Note, Tip, Warning; Caution in the destructive role). No tinted panel, no icon box.
 - **Blockquote:** a 1px ink rule on the left, upright 1.125rem text.
-- **Lists:** markers in faded ink: a dash, a numeral, or a check.
-- **Inline code:** Geist Mono at 0.85em, no pill.
+- **Headings:** sections print as h2. An entry written with h3 as its top level is moved up one.
+- **Architecture:** a ruled table of steps, name then detail, joined by an ink line down the left; the ends are solid dots, the steps between hollow.
+- **Lists:** markers in faded ink: a dash, a numeral, or a check, with 8px between items.
+- **Inline code:** Geist Mono at 0.85em, no pill. Up to 24 characters stay on one line.
 - **External links:** an ArrowUpRight after the text.
 
 ### Code block

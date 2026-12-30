@@ -2,6 +2,7 @@ import { Component } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import { posts } from "virtual:content";
+import { publishedWork } from "@/lib/work";
 import { Entry, neighbours } from "../../components/Entry.ts";
 import { pageHead } from "../../components/head.ts";
 import { GetContent } from "../../queries/GetContent.ts";
@@ -40,6 +41,7 @@ export const PostPageNoDeps = Html.component({
     const post = find(h.props.slug);
     if (!post) return h.p("This post doesn't exist.");
     const { older, newer } = neighbours(posts, post);
+    const useCase = publishedWork.find((entry) => entry.related.includes(post.permalink));
     return Entry(h, {
       title: post.title,
       date: post.date,
@@ -50,6 +52,7 @@ export const PostPageNoDeps = Html.component({
       older: older && { title: older.title, href: older.permalink },
       newer: newer && { title: newer.title, href: newer.permalink },
       index: { title: "All writing", href: "/blog" },
+      useCase: useCase && { title: useCase.title, href: useCase.permalink },
     });
   },
 });

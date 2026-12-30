@@ -4,7 +4,16 @@ import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import { ArrowLeft, ArrowRight } from "lucide";
-import { ENGAGEMENT_LABEL, findWork, formatMonth, relatedTitle, type WorkEntry } from "@/lib/work";
+import {
+  ENGAGEMENT_LABEL,
+  findWork,
+  formatMonth,
+  orderWork,
+  publishedWork,
+  relatedTitle,
+  type WorkEntry,
+} from "@/lib/work";
+import { Neighbour } from "../../components/Entry.ts";
 import { pageHead } from "../../components/head.ts";
 import { Icon } from "../../components/Icon.ts";
 import { ContentView } from "../../content/ContentView.ts";
@@ -58,13 +67,15 @@ const Facts = <M>(h: Html.H<M>, entry: WorkEntry) =>
     }),
   );
 
-const HireCta = <M>(h: Html.H<M>) =>
+const HireCta = <M>(h: Html.H<M>, entry: WorkEntry) =>
   h.aside.class("border-t border-foreground pt-3").children(
     h.p.class("font-semibold tracking-tight").children("Building something like this?"),
     h.p
       .class("mt-1 max-w-[52ch] text-muted-foreground leading-relaxed")
       .children(
-        "If you have a system that could use an agent, or an agent that needs to be trusted in production, tell me about it.",
+        entry.kind === "agent"
+          ? "If you have a system that could use an agent, or an agent that needs to be trusted in production, tell me about it."
+          : "If you have a product, a tool or an integration that needs building, tell me about it.",
       ),
     h.a
       .attr("href", `${AppRoute.print(AppRoute.Home())}#contact`)
@@ -94,6 +105,21 @@ const Related = <M>(h: Html.H<M>, related: ReadonlyArray<string>) =>
           ),
         ),
     );
+
+const linkTo = (entry: WorkEntry | undefined) =>
+  entry && { title: entry.title, href: entry.permalink };
+
+const MoreUseCases = <M>(h: Html.H<M>, entry: WorkEntry) => {
+  const listed = orderWork(publishedWork);
+  const at = listed.indexOf(entry);
+  return h.nav
+    .attr("aria-label", "More use cases")
+    .class("grid gap-6 border-t border-border pt-3 sm:grid-cols-2 print:hidden")
+    .children(
+      Neighbour(h, "Older", linkTo(listed[at + 1]), false),
+      Neighbour(h, "Newer", linkTo(listed[at - 1]), true),
+    );
+};
 
 export const UseCasePageNoDeps = Html.component({
   name: "UseCasePage",
@@ -157,8 +183,9 @@ export const UseCasePageNoDeps = Html.component({
           onSuccess: ({ value }) => ContentView(h, value),
         }),
       ),
-      HireCta(h),
+      HireCta(h, entry),
       entry.related.length > 0 ? Related(h, entry.related) : null,
+      MoreUseCases(h, entry),
     );
   },
 });

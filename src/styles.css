@@ -364,6 +364,9 @@
 .prose :where(ul.my-6 > li):not(:where(.not-prose, .not-prose *)) {
   margin-block: 0;
 }
+.prose :where(ul.my-6 > li + li):not(:where(.not-prose, .not-prose *)) {
+  margin-block-start: var(--list-gap);
+}
 
 /* Prose code blocks (ContentView's CodeBlock): ruled, not boxed, and coloured
    by Shiki's CSS-variables theme. Ink carries keywords by weight; strings and

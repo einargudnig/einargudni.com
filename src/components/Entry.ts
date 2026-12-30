@@ -20,6 +20,7 @@ export interface EntryOptions {
   readonly older: EntryLink | undefined;
   readonly newer: EntryLink | undefined;
   readonly index: EntryLink;
+  readonly useCase?: EntryLink | undefined;
 }
 
 // Newest first, drafts left out unless the entry itself is one: a draft can
@@ -37,7 +38,12 @@ export const neighbours = <E extends { readonly date: string; readonly draft: bo
 
 // The newest entry has no "Newer" and the oldest no "Older": the slot stays
 // empty so the other keeps its side.
-const Neighbour = <M>(h: Html.H<M>, label: string, link: EntryLink | undefined, end: boolean) =>
+export const Neighbour = <M>(
+  h: Html.H<M>,
+  label: string,
+  link: EntryLink | undefined,
+  end: boolean,
+) =>
   h.div
     .class(end ? "sm:text-right" : "")
     .children(
@@ -122,6 +128,17 @@ export const Entry = <M>(h: Html.H<M>, options: EntryOptions) => {
             Neighbour(h, "Older", options.older, false),
             Neighbour(h, "Newer", options.newer, true),
           ),
+        options.useCase
+          ? h.p
+              .class("mt-8 border-t border-border pt-3 text-sm text-muted-foreground")
+              .children(
+                "The use case: ",
+                h.a
+                  .attr("href", options.useCase.href)
+                  .class("font-medium text-foreground underline underline-offset-4")
+                  .children(options.useCase.title),
+              )
+          : null,
         h.p
           .class(
             "mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-border pt-3 text-sm",

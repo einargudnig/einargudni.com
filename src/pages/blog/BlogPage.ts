@@ -46,7 +46,7 @@ const EntryRows = <M>(h: Html.H<M>, rows: ReadonlyArray<Row>) =>
                   )
                   .children(row.title),
                 h.span
-                  .class("mt-0.5 line-clamp-1 text-sm text-muted-foreground")
+                  .class("mt-0.5 line-clamp-2 text-sm sm:line-clamp-1 text-muted-foreground")
                   .children(row.summary),
               ),
             ),

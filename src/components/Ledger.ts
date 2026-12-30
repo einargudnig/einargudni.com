@@ -13,7 +13,9 @@ export const LedgerHead = <M>(
   },
 ) =>
   h.div
-    .class("flex items-baseline justify-between gap-4 border-t border-foreground pt-2.5 pb-1")
+    .class(
+      "flex flex-wrap items-baseline justify-between gap-x-4 border-t border-foreground pt-2.5 pb-1",
+    )
     .children(
       h.h2.attr("id", options.id).class("font-semibold tracking-tight").children(options.title),
       options.href
