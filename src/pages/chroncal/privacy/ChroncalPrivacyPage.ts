@@ -103,7 +103,7 @@ export const ChroncalPrivacyPage = Html.component({
         ProseSection(h, "Contact").children(
           ProseParagraph(h).children(
             "Questions about this policy go to ",
-            ExternalLink(h, "mailto:einargudnig@gmail.com").children("einargudnig@gmail.com"),
+            ExternalLink(h, "mailto:einar@einargudni.com").children("einar@einargudni.com"),
             ". The terms for this client are on the ",
             h.a
               .attr("href", AppRoute.print(AppRoute.ChroncalTerms()))

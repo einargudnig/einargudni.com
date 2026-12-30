@@ -76,7 +76,7 @@ export const ChroncalTermsPage = Html.component({
         ProseSection(h, "Governing law and contact").children(
           ProseParagraph(h).children(
             "These terms are governed by the laws of Iceland. Questions go to ",
-            ExternalLink(h, "mailto:einargudnig@gmail.com").children("einargudnig@gmail.com"),
+            ExternalLink(h, "mailto:einar@einargudni.com").children("einar@einargudni.com"),
             ".",
           ),
         ),

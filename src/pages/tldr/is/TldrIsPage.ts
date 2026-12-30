@@ -42,7 +42,7 @@ export const TldrIsPage = Html.component({
       h.p
         .class(paragraph)
         .children(
-          "Þú getur séð hvað ég hef verið að gera hér á þessari síðu eða haft samband við mig í gegnum netfangið einargudnig@gmail.com",
+          "Þú getur séð hvað ég hef verið að gera hér á þessari síðu eða haft samband við mig í gegnum netfangið einar@einargudni.com",
         ),
       h.div
         .class("flex justify-start")

@@ -42,7 +42,7 @@ export const TldrEnPage = Html.component({
       h.p
         .class(paragraph)
         .children(
-          "You can see what I have been working on here on this site or contact me via email at einargudnig@gmail.com",
+          "You can see what I have been working on here on this site or contact me via email at einar@einargudni.com",
         ),
       h.div
         .class("flex justify-start")
