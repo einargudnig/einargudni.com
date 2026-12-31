@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "system": {
     "sources": 13,
-    "daysCovered": 281,
-    "dataPoints": 137920
+    "daysCovered": 282,
+    "dataPoints": 138405
   },
   "sources": [
     "asana",
