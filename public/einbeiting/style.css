@@ -108,8 +108,11 @@ h1 {
   line-height: 1.35;
 }
 
-.intro .soon {
-  margin-top: 0.75rem;
+.intro .block {
+  margin-top: 1.5rem;
+}
+
+.intro .free {
   font-size: 1.0625rem;
 }
 
